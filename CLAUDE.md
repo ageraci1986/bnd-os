@@ -28,7 +28,7 @@ NexusHub est une **agency OS** (gestion de projet + communications + connaissanc
 
 - **Next.js 15** (App Router, RSC, Server Actions) + **React 19**
 - **TypeScript** en mode `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`
-- **Tailwind CSS v4** avec design tokens importés depuis `mockups/styles.css` (mappés en variables CSS et tokens Tailwind)
+- **Tailwind CSS v4** avec design tokens dans `packages/ui/src/tokens/` (variables CSS + tokens Tailwind) — identité **BND 2026** (app renommée « BND OS ») : Cobalt `#060D1F` / Yellow `#FFE000` / Plasma `#FF2E63` / Blue `#1A4BFF` / Ice `#EEF0F8`, Inter 900 + JetBrains Mono, angles 2 px, aucune ombre, Aurora réservée aux lignes et au texte ; pas de tirets longs ni de lettrage creux dans l'interface
 - **Radix UI** (primitives accessibles) + composants custom calqués sur les mockups
 - **@dnd-kit/core** pour le Kanban (drag & drop accessible)
 - **TanStack Query** v5 pour le data fetching client
@@ -440,5 +440,6 @@ Avant chaque action :
 | 2026-11-12 | §4.2.7 — table `integrations` fermée à l'API (REVOKE ALL anon/authenticated + policies supprimées) : le REVOKE de colonne `encrypted_tokens` était inopérant ; correctif calendrier `.cal-grid` `minmax(0, 1fr)`                                                                | Angelo L. + Claude |
 | 2026-11-13 | §6.6 — RACI des cartes multi-personnes : plusieurs R/A par carte (index uniques partiels supprimés), message d'unicité retiré, description du tool `add_card_assignee` alignée                                                                                                  | Angelo L. + Claude |
 | 2026-11-13 | §4.4.6 — bucket `mail-attachments` sans policy Storage (lecture « par workspace » sur claim JWT inexistant + écriture service role redondante supprimées) ; runbook `mail-attachments.md` aligné                                                                                | Angelo L. + Claude |
+| 2026-12-07 | Identité BND 2026 (« BND OS ») — tokens Cobalt / Yellow / Plasma / Blue / Ice, Inter 900 + JetBrains Mono, angles 2 px sans ombre, shell + écrans + e-mails transactionnels réhabillés, tirets longs retirés des textes visibles (§2 Frontend)                                  | Angelo L. + Claude |
 
 > **Règle :** chaque modification de ce fichier ajoute une ligne ici.
