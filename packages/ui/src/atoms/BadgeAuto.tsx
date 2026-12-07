@@ -12,7 +12,7 @@ export interface BadgeAutoProps {
 export function BadgeAuto({ label = 'Auto', className }: BadgeAutoProps) {
   return (
     <span
-      style={{ background: 'var(--accent-gradient)', color: '#fff' }} // theme-exempt: texte sur fond de marque
+      style={{ background: 'var(--accent-gradient)', color: 'var(--on-accent)' }}
       className={cn(
         'inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-[10px] font-bold',
         className,

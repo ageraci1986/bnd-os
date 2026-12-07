@@ -38,7 +38,7 @@ export function Avatar({
 }: AvatarProps) {
   const style: React.CSSProperties =
     variant === 'gradient'
-      ? { background: 'var(--accent-gradient)', color: '#fff' } // theme-exempt: texte sur fond de marque
+      ? { background: 'var(--accent-gradient)', color: 'var(--on-accent)' }
       : variant === 'client' && color
         ? { background: color, color: '#fff' } // theme-exempt: texte sur couleur client
         : {};
