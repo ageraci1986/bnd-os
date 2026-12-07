@@ -39,15 +39,19 @@ function escapeHtml(s: string): string {
     .replaceAll("'", '&#39;');
 }
 
-const BRAND_GRADIENT = 'linear-gradient(135deg, #8B2BE2 0%, #FF2A6D 100%)';
-const TEXT_MAIN = '#111827';
+const AURORA_LINE = 'linear-gradient(90deg, #1A4BFF 0%, #FF2E63 55%, #FFE000 100%)';
+const COBALT = '#060D1F';
+const YELLOW = '#FFE000';
+const BLUE = '#1A4BFF';
+const TEXT_MAIN = COBALT;
 const TEXT_MUTED = '#6B7280';
 const TEXT_GHOST = '#9CA3AF';
-const BG_CANVAS = '#F4F6F9';
+const BG_CANVAS = '#EEF0F8';
 const BG_CARD = '#FFFFFF';
 const BORDER_LIGHT = '#E5E7EB';
 const FONT_STACK =
-  '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+  // Guillemets simples obligatoires : la pile est injectée dans des attributs style="…".
+  "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
 
 export function renderCommentNotificationEmail(params: CommentEmailParams): CommentEmail {
   const {
@@ -97,15 +101,17 @@ export function renderCommentNotificationEmail(params: CommentEmailParams): Comm
   <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="background:${BG_CANVAS};padding:32px 0;">
     <tr>
       <td align="center">
-        <table role="presentation" width="600" border="0" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:${BG_CARD};border:1px solid ${BORDER_LIGHT};border-radius:16px;">
+        <table role="presentation" width="600" border="0" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:${BG_CARD};border:1px solid ${BORDER_LIGHT};border-radius:2px;">
+          <tr>
+            <td style="height:3px;background:${BLUE};background-image:${AURORA_LINE};font-size:0;line-height:0;">&nbsp;</td>
+          </tr>
           <tr>
             <td style="padding:24px 32px 0 32px;">
               <table role="presentation" border="0" cellpadding="0" cellspacing="0">
                 <tr>
-                  <td width="40" height="40" align="center" style="background:${BRAND_GRADIENT};border-radius:10px;color:#ffffff;font-weight:800;font-size:18px;font-family:${FONT_STACK};line-height:40px;">N</td>
+                  <td height="40" align="center" style="background:${COBALT};border-radius:2px;padding:0 12px;color:#ffffff;font-weight:900;font-size:18px;letter-spacing:-0.5px;font-family:${FONT_STACK};line-height:40px;">BND<span style="color:${YELLOW};font-size:11px;vertical-align:top;">&#10022;</span></td>
                   <td style="padding-left:12px;vertical-align:middle;">
-                    <div style="font-weight:800;font-size:16px;color:${TEXT_MAIN};">BND OS</div>
-                    <div style="font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:${TEXT_MUTED};font-weight:600;">Agency OS</div>
+                    <div style="font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:${TEXT_MUTED};font-weight:700;">OS &middot; Agency operating system</div>
                   </td>
                 </tr>
               </table>
@@ -113,7 +119,7 @@ export function renderCommentNotificationEmail(params: CommentEmailParams): Comm
           </tr>
           <tr>
             <td style="padding:24px 32px 8px 32px;">
-              <h1 style="margin:0 0 8px 0;font-family:${FONT_STACK};font-weight:800;font-size:22px;line-height:1.25;color:${TEXT_MAIN};">
+              <h1 style="margin:0 0 8px 0;font-family:${FONT_STACK};font-weight:900;font-size:22px;line-height:1.2;letter-spacing:-0.5px;text-transform:uppercase;color:${TEXT_MAIN};">
                 Salut ${recipientE},
               </h1>
               <p style="margin:0;font-family:${FONT_STACK};font-size:14px;line-height:1.6;color:${TEXT_MUTED};">
@@ -125,7 +131,7 @@ export function renderCommentNotificationEmail(params: CommentEmailParams): Comm
           </tr>
           <tr>
             <td style="padding:16px 32px 0 32px;">
-              <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="background:#FAFBFC;border-left:3px solid #8B2BE2;border-radius:6px;">
+              <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="background:#FAFBFC;border-left:3px solid ${BLUE};border-radius:2px;">
                 <tr>
                   <td style="padding:14px 18px;font-family:${FONT_STACK};font-size:14px;color:${TEXT_MAIN};line-height:1.55;white-space:pre-wrap;">${previewE}</td>
                 </tr>
@@ -136,8 +142,8 @@ export function renderCommentNotificationEmail(params: CommentEmailParams): Comm
             <td style="padding:24px 32px 8px 32px;">
               <table role="presentation" border="0" cellpadding="0" cellspacing="0">
                 <tr>
-                  <td align="center" style="border-radius:999px;background:${BRAND_GRADIENT};box-shadow:0 8px 24px rgba(139,43,226,0.32);">
-                    <a href="${urlE}" style="display:inline-block;padding:12px 28px;font-family:${FONT_STACK};font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:999px;">Voir le commentaire →</a>
+                  <td align="center" style="border-radius:2px;background:${YELLOW};">
+                    <a href="${urlE}" style="display:inline-block;padding:12px 28px;font-family:${FONT_STACK};font-size:13px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:${COBALT};text-decoration:none;border-radius:2px;">Voir le commentaire →</a>
                   </td>
                 </tr>
               </table>

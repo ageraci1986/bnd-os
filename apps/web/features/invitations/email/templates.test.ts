@@ -64,6 +64,12 @@ describe('renderInvitationEmail', () => {
     // 22:30 UTC = 00:30 Paris on 2026-05-01 during DST
     expect(r.text).toContain('1 mai 2026');
   });
+
+  it('la pile de polices ne ferme pas l attribut style (styles en ligne conservés)', () => {
+    const r = renderInvitationEmail(baseParams);
+    expect(r.htmlSanitized).not.toMatch(/font-family:[^;"]*"[A-Za-z]/);
+    expect(r.htmlSanitized).toMatch(/style="[^"]*font-family:[^"]*text-transform:uppercase[^"]*"/);
+  });
 });
 
 function escape(s: string): string {

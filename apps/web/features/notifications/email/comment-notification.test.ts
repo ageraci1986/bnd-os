@@ -52,4 +52,10 @@ describe('renderCommentNotificationEmail', () => {
     const { htmlSanitized } = renderCommentNotificationEmail(base);
     expect(htmlSanitized).toContain('assigné à cette carte');
   });
+
+  it('la pile de polices ne ferme pas l attribut style (styles en ligne conservés)', () => {
+    const { htmlSanitized } = renderCommentNotificationEmail(base);
+    expect(htmlSanitized).not.toMatch(/font-family:[^;"]*"[A-Za-z]/);
+    expect(htmlSanitized).toMatch(/style="[^"]*font-family:[^"]*text-transform:uppercase[^"]*"/);
+  });
 });

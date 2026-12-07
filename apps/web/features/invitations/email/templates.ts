@@ -39,16 +39,20 @@ function escapeHtml(s: string): string {
     .replaceAll("'", '&#39;');
 }
 
-/* ---------- Brand tokens (mirrors mockups/styles.css) -------------------- */
-const BRAND_GRADIENT = 'linear-gradient(135deg, #8B2BE2 0%, #FF2A6D 100%)';
-const TEXT_MAIN = '#111827';
+/* ---------- Brand tokens (identité BND 2026) -------------------- */
+const AURORA_LINE = 'linear-gradient(90deg, #1A4BFF 0%, #FF2E63 55%, #FFE000 100%)';
+const COBALT = '#060D1F';
+const YELLOW = '#FFE000';
+const BLUE = '#1A4BFF';
+const TEXT_MAIN = COBALT;
 const TEXT_MUTED = '#6B7280';
 const TEXT_GHOST = '#9CA3AF';
-const BG_CANVAS = '#F4F6F9';
+const BG_CANVAS = '#EEF0F8';
 const BG_CARD = '#FFFFFF';
 const BORDER_LIGHT = '#E5E7EB';
 const FONT_STACK =
-  '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
+  // Guillemets simples obligatoires : la pile est injectée dans des attributs style="…".
+  "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif";
 
 export function renderInvitationEmail(params: InvitationEmailParams): InvitationEmail {
   const { inviterName, workspaceName, acceptUrl, expiresAt } = params;
@@ -99,7 +103,7 @@ export function renderInvitationEmail(params: InvitationEmailParams): Invitation
     .nh-px { padding-left: 24px !important; padding-right: 24px !important; }
     .nh-h1 { font-size: 28px !important; line-height: 1.2 !important; }
   }
-  a { color: #8B2BE2; }
+  a { color: #1A4BFF; }
   a:hover { opacity: 0.85; }
 </style>
 </head>
@@ -112,11 +116,11 @@ export function renderInvitationEmail(params: InvitationEmailParams): Invitation
   <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="background:${BG_CANVAS};">
     <tr>
       <td align="center" style="padding:32px 16px;">
-        <table role="presentation" class="nh-container" width="600" border="0" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:${BG_CARD};border-radius:24px;border:1px solid ${BORDER_LIGHT};box-shadow:0 4px 20px rgba(17,24,39,0.04);overflow:hidden;">
+        <table role="presentation" class="nh-container" width="600" border="0" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:${BG_CARD};border-radius:2px;border:1px solid ${BORDER_LIGHT};overflow:hidden;">
 
           <!-- Top gradient strip -->
           <tr>
-            <td style="height:6px;background:${BRAND_GRADIENT};font-size:0;line-height:0;">&nbsp;</td>
+            <td style="height:3px;background:${BLUE};background-image:${AURORA_LINE};font-size:0;line-height:0;">&nbsp;</td>
           </tr>
 
           <!-- Header -->
@@ -124,10 +128,9 @@ export function renderInvitationEmail(params: InvitationEmailParams): Invitation
             <td class="nh-px" style="padding:32px 40px 0 40px;">
               <table role="presentation" border="0" cellpadding="0" cellspacing="0">
                 <tr>
-                  <td width="40" height="40" align="center" style="background:${BRAND_GRADIENT};border-radius:10px;color:#ffffff;font-weight:800;font-size:18px;font-family:${FONT_STACK};line-height:40px;">N</td>
+                  <td height="40" align="center" style="background:${COBALT};border-radius:2px;padding:0 12px;color:#ffffff;font-weight:900;font-size:18px;letter-spacing:-0.5px;font-family:${FONT_STACK};line-height:40px;">BND<span style="color:${YELLOW};font-size:11px;vertical-align:top;">&#10022;</span></td>
                   <td style="padding-left:12px;vertical-align:middle;">
-                    <div style="font-weight:800;font-size:16px;letter-spacing:-0.3px;color:${TEXT_MAIN};">BND OS</div>
-                    <div style="font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:${TEXT_MUTED};font-weight:600;">Agency OS</div>
+                    <div style="font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:${TEXT_MUTED};font-weight:700;">OS &middot; Agency operating system</div>
                   </td>
                 </tr>
               </table>
@@ -137,8 +140,8 @@ export function renderInvitationEmail(params: InvitationEmailParams): Invitation
           <!-- Hero -->
           <tr>
             <td class="nh-px" style="padding:32px 40px 8px 40px;">
-              <h1 class="nh-h1" style="margin:0 0 12px 0;font-family:${FONT_STACK};font-weight:800;font-size:34px;line-height:1.15;letter-spacing:-1px;color:${TEXT_MAIN};">
-                Bienvenue dans <span style="background:${BRAND_GRADIENT};-webkit-background-clip:text;background-clip:text;color:transparent;">${workspaceE}</span>
+              <h1 class="nh-h1" style="margin:0 0 12px 0;font-family:${FONT_STACK};font-weight:900;font-size:34px;line-height:1.1;letter-spacing:-1px;text-transform:uppercase;color:${TEXT_MAIN};">
+                Bienvenue dans <span style="color:${BLUE};">${workspaceE}</span>
               </h1>
               <p style="margin:0;font-family:${FONT_STACK};font-size:15px;line-height:1.55;color:${TEXT_MUTED};">
                 <strong style="color:${TEXT_MAIN};font-weight:700;">${inviterE}</strong> vous invite à rejoindre l'espace de travail
@@ -153,9 +156,9 @@ export function renderInvitationEmail(params: InvitationEmailParams): Invitation
             <td class="nh-px" style="padding:28px 40px 8px 40px;">
               <table role="presentation" border="0" cellpadding="0" cellspacing="0">
                 <tr>
-                  <td align="center" style="border-radius:999px;background:${BRAND_GRADIENT};box-shadow:0 8px 24px rgba(139,43,226,0.32);">
+                  <td align="center" style="border-radius:2px;background:${YELLOW};">
                     <a href="${acceptUrlE}"
-                       style="display:inline-block;padding:14px 32px;font-family:${FONT_STACK};font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:999px;mso-padding-alt:14px 32px;">
+                       style="display:inline-block;padding:14px 32px;font-family:${FONT_STACK};font-size:13px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:${COBALT};text-decoration:none;border-radius:2px;mso-padding-alt:14px 32px;">
                       Accepter l'invitation →
                     </a>
                   </td>
@@ -169,7 +172,7 @@ export function renderInvitationEmail(params: InvitationEmailParams): Invitation
             <td class="nh-px" style="padding:8px 40px 0 40px;">
               <p style="margin:8px 0 0 0;font-family:${FONT_STACK};font-size:12px;color:${TEXT_MUTED};line-height:1.5;">
                 Si le bouton ne s'ouvre pas, copiez-collez ce lien dans votre navigateur :<br>
-                <a href="${acceptUrlE}" style="color:#8B2BE2;font-weight:600;word-break:break-all;text-decoration:underline;">${acceptUrlE}</a>
+                <a href="${acceptUrlE}" style="color:${BLUE};font-weight:600;word-break:break-all;text-decoration:underline;">${acceptUrlE}</a>
               </p>
             </td>
           </tr>
@@ -177,7 +180,7 @@ export function renderInvitationEmail(params: InvitationEmailParams): Invitation
           <!-- Expiry note -->
           <tr>
             <td class="nh-px" style="padding:24px 40px 0 40px;">
-              <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="background:#FAFBFC;border:1px solid ${BORDER_LIGHT};border-radius:12px;">
+              <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="background:#FAFBFC;border:1px solid ${BORDER_LIGHT};border-radius:2px;">
                 <tr>
                   <td style="padding:14px 18px;font-family:${FONT_STACK};font-size:12px;color:${TEXT_MUTED};line-height:1.55;">
                     <strong style="color:${TEXT_MAIN};font-weight:700;">À noter :</strong> ce lien est valable
