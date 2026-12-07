@@ -243,7 +243,7 @@ export function CardModal({
                   </div>
                   {visibleItems.length > 0 ? (
                     <p className="checklist-hint">
-                      Auto-progression — la carte avance dès que tout est coché (checklist + step).
+                      Auto-progression : la carte avance dès que tout est coché (checklist + step).
                     </p>
                   ) : null}
                   <div
@@ -481,8 +481,8 @@ export function CardModal({
         <footer className="modal-foot">
           <span className="modal-foot-info">
             {isReadOnly
-              ? '✦ Mode lecture seule — vous ne pouvez pas modifier cette carte.'
-              : '✦ Sauvegarde automatique — vos modifications sont enregistrées au fil de l’eau.'}
+              ? '✦ Mode lecture seule : vous ne pouvez pas modifier cette carte.'
+              : '✦ Sauvegarde automatique : vos modifications sont enregistrées au fil de l’eau.'}
           </span>
           <button type="button" className="btn btn-primary btn-sm" onClick={close}>
             Fermer
@@ -620,7 +620,7 @@ function DueDateInput({
       if (res.autoBlocked) {
         notify({
           tone: 'error',
-          message: 'Échéance dépassée — la carte a été déplacée vers Bloqué.',
+          message: 'Échéance dépassée : la carte a été déplacée vers Bloqué.',
         });
         onAfterUpdate();
       } else if (res.autoUnblocked) {
@@ -973,7 +973,7 @@ function BlockedBanner({
   return (
     <div className="blocked-banner" role="alert">
       <span>
-        ⚠ Carte bloquée — l'échéance {dueDate ? `du ${dueDate.slice(0, 10)} ` : ''}est dépassée.
+        ⚠ Carte bloquée : l'échéance {dueDate ? `du ${dueDate.slice(0, 10)} ` : ''}est dépassée.
       </span>
       <button
         type="button"

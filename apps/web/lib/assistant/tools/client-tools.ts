@@ -319,8 +319,8 @@ export function buildClientTools(ctx: AuthContext): ToolSpec[] {
           // précédent que delete_column sur la colonne système « Bloqué ».
           // Accord grammatical singulier/pluriel aligné sur le message du core.
           return n === 1
-            ? `Le client « ${client.name} » a 1 projet actif attaché — la suppression sera refusée tant qu'il est actif.`
-            : `Le client « ${client.name} » a ${n} projets actifs attachés — la suppression sera refusée tant qu'ils sont actifs.`;
+            ? `Le client « ${client.name} » a 1 projet actif attaché : la suppression sera refusée tant qu'il est actif.`
+            : `Le client « ${client.name} » a ${n} projets actifs attachés : la suppression sera refusée tant qu'ils sont actifs.`;
         }
         return `Supprimer le client « ${client.name} » (aucun projet actif) ? Ses contacts seront aussi supprimés.`;
       },

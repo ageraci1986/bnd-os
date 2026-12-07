@@ -77,7 +77,7 @@ describe('runMorningBriefing', () => {
     expect('email' in ctx).toBe(false);
   });
 
-  it('passes the member’s REAL isSuperAdmin (grouped review fix 3 — a super-admin gets the same scope as the real page)', async () => {
+  it('passes the member’s REAL isSuperAdmin (grouped review fix 3 : a super-admin gets the same scope as the real page)', async () => {
     const members: BriefingMember[] = [{ userId: 'u1', role: 'user', isSuperAdmin: true }];
     const loadOverview = vi.fn(async (_ctx: OverviewAuthContext) => overview());
     const deps = baseDeps({ listBriefingOptedInMembers: async () => members, loadOverview });
@@ -255,7 +255,7 @@ describe('runMorningBriefing', () => {
   });
 });
 
-describe('morningBriefing (Inngest wiring — id/cron pinned)', () => {
+describe('morningBriefing (Inngest wiring : id/cron pinned)', () => {
   // We don't drive the real Inngest execution engine here — see the
   // file-header comment in morning-briefing.ts for why (`runMorningBriefing`
   // above carries the actual test coverage for behavior). This only pins

@@ -25,7 +25,7 @@ describe('appendWidget', () => {
     expect(result).toEqual([fresh]);
   });
 
-  it('replacement stays in place — no reorder when other widgets are in between', () => {
+  it('replacement stays in place : no reorder when other widgets are in between', () => {
     // Remplacement EN PLACE : déplacer le board rafraîchi en fin de liste
     // provoquerait un saut de layout visible pendant le streaming.
     const staleBoard: StreamWidget = { tool: 'get_project_board', data: { id: 'p1' } };
@@ -86,7 +86,7 @@ describe('appendWidget', () => {
  * fil, quel que soit le tool exact (`create_mail_draft`/`prepare_reply_draft`)
  * qui l'a produit (Plan 5c Task 6).
  */
-describe('appendWidget — brouillons mail', () => {
+describe('appendWidget : brouillons mail', () => {
   it('replaces an existing create_mail_draft widget with a fresh create_mail_draft', () => {
     const stale: StreamWidget = {
       tool: 'create_mail_draft',
@@ -123,7 +123,7 @@ describe('appendWidget — brouillons mail', () => {
     expect(appendWidget([staleReply], freshNewMail)).toEqual([freshNewMail]);
   });
 
-  it('replacement stays in place — no reorder when other widgets are in between', () => {
+  it('replacement stays in place : no reorder when other widgets are in between', () => {
     const staleDraft: StreamWidget = { tool: 'create_mail_draft', data: { subject: 'Ancien' } };
     const other: StreamWidget = { tool: 'search_mails', data: [] };
     const freshDraft: StreamWidget = { tool: 'create_mail_draft', data: { subject: 'Nouveau' } };

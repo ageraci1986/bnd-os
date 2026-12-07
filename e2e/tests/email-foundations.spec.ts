@@ -23,7 +23,7 @@ test('unauthenticated /integrations redirects to /login', async ({ page }) => {
   await expect(page).toHaveURL(/\/login(\?|$)/);
 });
 
-test.describe('Email foundations — connected mailbox (gated)', () => {
+test.describe('Email foundations : connected mailbox (gated)', () => {
   test.skip(
     !process.env['E2E_OUTLOOK_CONNECTED'],
     'Set E2E_OUTLOOK_CONNECTED=1 once a test user has connected their Outlook (manual prerequisite).',

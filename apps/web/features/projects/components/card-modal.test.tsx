@@ -91,7 +91,7 @@ beforeEach(() => {
   notify.mockReset();
 });
 
-describe('<CardModal /> — skeleton → loaded detail', () => {
+describe('<CardModal /> : skeleton → loaded detail', () => {
   it('shows the persisted due date once the detail has loaded', () => {
     const { rerender, container } = render(<CardModal {...baseProps} card={skeleton} isLoading />);
     rerender(<CardModal {...baseProps} card={loaded} isLoading={false} />);
@@ -107,7 +107,7 @@ describe('<CardModal /> — skeleton → loaded detail', () => {
   });
 });
 
-describe('<CardModal /> — board sync events', () => {
+describe('<CardModal /> : board sync events', () => {
   it('emits CARD_UPDATED with the new due date once saved', async () => {
     updateCardDueDate.mockResolvedValue({
       ok: true,
@@ -150,7 +150,7 @@ describe('<CardModal /> — board sync events', () => {
   });
 });
 
-describe('<CardModal /> — Bloqué routing feedback', () => {
+describe('<CardModal /> : Bloqué routing feedback', () => {
   async function changeDueDate(result: { autoBlocked: boolean; autoUnblocked: boolean }) {
     updateCardDueDate.mockResolvedValue({
       ok: true,

@@ -65,7 +65,7 @@ describe('POST /api/assistant/voice/speak', () => {
     expect(mocks.synthesizeSpeech).toHaveBeenCalledWith('Bonjour.');
   });
 
-  it('503 non configuré / 502 erreur provider — messages génériques', async () => {
+  it('503 non configuré / 502 erreur provider : messages génériques', async () => {
     mocks.synthesizeSpeech.mockRejectedValue(new TtsNotConfiguredError('x'));
     const res503 = await POST(makeReq({ text: 'x' }));
     expect(res503.status).toBe(503);

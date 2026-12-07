@@ -48,7 +48,7 @@ export default async function SuperAdminPage() {
         </h1>
         <p className="mt-2 text-sm text-[color:var(--color-text-muted)]">
           Provisionnez de nouveaux workspaces et invitez leur premier Admin. Le super-admin reste
-          extérieur aux workspaces qu&apos;il crée — il ne devient pas membre automatiquement.
+          extérieur aux workspaces qu&apos;il crée : il ne devient pas membre automatiquement.
         </p>
       </header>
 

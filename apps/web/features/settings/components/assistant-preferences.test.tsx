@@ -28,7 +28,7 @@ beforeEach(() => {
 });
 
 describe('<AssistantPreferences />', () => {
-  it('renders exactly 4 switches — no 3rd redundant "Briefing" per-kind toggle', () => {
+  it('renders exactly 4 switches : no 3rd redundant "Briefing" per-kind toggle', () => {
     render(<AssistantPreferences {...baseProps()} />);
     expect(screen.getAllByRole('switch')).toHaveLength(4);
     expect(screen.getByRole('switch', { name: "Proactivité de l'assistant" })).toBeInTheDocument();

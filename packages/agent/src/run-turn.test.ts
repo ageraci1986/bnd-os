@@ -220,7 +220,7 @@ describe('runTurn', () => {
         name: 'danger',
         gated: true,
         describeForConfirm: (async (input: { id: string }) =>
-          `Supprimer « Vrai Nom » (${input.id}) — 3 cartes`) as ToolSpec['describeForConfirm'],
+          `Supprimer « Vrai Nom » (${input.id}) : 3 cartes`) as ToolSpec['describeForConfirm'],
       },
     ]);
     const provider = scriptedProvider([
@@ -229,7 +229,7 @@ describe('runTurn', () => {
     ]);
     const confirmer = vi.fn(async () => true);
     await runTurn([], 'x', deps(provider, registry, { confirmer }));
-    expect(confirmer).toHaveBeenCalledWith('Supprimer « Vrai Nom » (card_1) — 3 cartes', 'danger');
+    expect(confirmer).toHaveBeenCalledWith('Supprimer « Vrai Nom » (card_1) : 3 cartes', 'danger');
   });
 
   it('describeForConfirm async qui rejette → repli sur describeAction, pas de fuite', async () => {
@@ -371,7 +371,7 @@ describe('runTurn', () => {
       {
         type: 'tool_result',
         tool_use_id: 'tu_1',
-        content: 'Tour interrompu (limite de tokens atteinte) — action non exécutée.',
+        content: 'Tour interrompu (limite de tokens atteinte) : action non exécutée.',
         is_error: true,
       },
     ]);
@@ -473,7 +473,7 @@ describe('runTurn', () => {
     );
     expect(provider.streamTurn).not.toHaveBeenCalled();
     expect(result.text).toBe(
-      "Le temps imparti pour ce tour est écoulé — j'ai déjà exécuté des actions ci-dessus. Dis « continue » pour poursuivre.",
+      "Le temps imparti pour ce tour est écoulé : j'ai déjà exécuté des actions ci-dessus. Dis « continue » pour poursuivre.",
     );
     expect(result.stopReason).toBe('deadline');
     expect(onText).toHaveBeenCalledWith(result.text);
@@ -508,13 +508,13 @@ describe('runTurn', () => {
     expect(provider.streamTurn).toHaveBeenCalledTimes(1);
     expect(result.stopReason).toBe('deadline');
     expect(result.text).toBe(
-      'Je regarde…\n\nJe me suis arrêté avant la fin (temps imparti écoulé) — dis « continue » pour poursuivre.',
+      'Je regarde…\n\nJe me suis arrêté avant la fin (temps imparti écoulé) : dis « continue » pour poursuivre.',
     );
     // onText reçoit le chunk du round 1 PUIS uniquement le suffixe (pas le texte complet).
     expect(onText).toHaveBeenNthCalledWith(1, 'Je regarde…');
     expect(onText).toHaveBeenNthCalledWith(
       2,
-      '\n\nJe me suis arrêté avant la fin (temps imparti écoulé) — dis « continue » pour poursuivre.',
+      '\n\nJe me suis arrêté avant la fin (temps imparti écoulé) : dis « continue » pour poursuivre.',
     );
     expect(result.history.at(-1)).toEqual({ role: 'assistant', content: result.text });
   });

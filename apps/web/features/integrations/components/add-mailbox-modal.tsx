@@ -245,7 +245,7 @@ export function AddMailboxModal({ onClose, reconnectFor, updateSmtpFor }: Props)
               >
                 <div className="font-semibold">Microsoft (Outlook / Exchange Online)</div>
                 <div className="text-xs text-[color:var(--color-text-muted)]">
-                  OAuth — recommandé pour les comptes Microsoft 365.
+                  OAuth : recommandé pour les comptes Microsoft 365.
                 </div>
               </button>
               <button
@@ -255,7 +255,7 @@ export function AddMailboxModal({ onClose, reconnectFor, updateSmtpFor }: Props)
               >
                 <div className="font-semibold">IMAP (Fastmail, OVH, autre)</div>
                 <div className="text-xs text-[color:var(--color-text-muted)]">
-                  Formulaire manuel — auto-détection sur email connu.
+                  Formulaire manuel : auto-détection sur email connu.
                 </div>
               </button>
             </div>

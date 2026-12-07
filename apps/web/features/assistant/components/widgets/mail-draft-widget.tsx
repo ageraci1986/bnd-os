@@ -67,12 +67,12 @@ const AUTOSAVE_DEBOUNCE_MS = 2000;
  */
 const SEND_DRAFT_MESSAGE = 'Envoie le brouillon actuel (send_draft)';
 
-const KEEP_DRAFT_NOTE = 'Sauvegardé — retrouvable dans Communications.';
-const KEEP_FAILED_NOTE = 'Échec de sauvegarde — le brouillon n’a pas été mis à jour.';
-const SEND_BLOCKED_NOTE = 'Envoi bloqué : la sauvegarde du brouillon a échoué — réessayez.';
+const KEEP_DRAFT_NOTE = 'Sauvegardé : retrouvable dans Communications.';
+const KEEP_FAILED_NOTE = 'Échec de sauvegarde : le brouillon n’a pas été mis à jour.';
+const SEND_BLOCKED_NOTE = 'Envoi bloqué : la sauvegarde du brouillon a échoué : réessayez.';
 const LOAD_FAILED_NOTE =
-  'Impossible de charger le brouillon — ouvrez Communications pour l’éditer.';
-const DRAFT_GONE_NOTE = 'Aucun brouillon en base — il a peut-être déjà été envoyé ou supprimé.';
+  'Impossible de charger le brouillon : ouvrez Communications pour l’éditer.';
+const DRAFT_GONE_NOTE = 'Aucun brouillon en base : il a peut-être déjà été envoyé ou supprimé.';
 const LOADING_LABEL = 'Chargement du brouillon…';
 
 type SaveStatus = 'idle' | 'dirty' | 'saving' | 'saved' | 'error';
@@ -396,7 +396,7 @@ export function MailDraftWidget({
     <div className="w-full rounded-2xl border border-[color:var(--color-border-light)] bg-[color:var(--color-bg-card)] p-3">
       <div className="mb-2 flex items-center justify-between">
         <p className="text-xs font-bold text-[color:var(--color-text-main)]">
-          ✏️ Brouillon — {KIND_LABELS[kind]}
+          ✏️ Brouillon · {KIND_LABELS[kind]}
         </p>
         {statusLabel !== null && (
           <span

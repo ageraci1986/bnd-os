@@ -136,7 +136,7 @@ describe('reduceEditorState', () => {
   });
 });
 
-describe('makeInitialState — deep-link initialSelectedId', () => {
+describe('makeInitialState : deep-link initialSelectedId', () => {
   const tplA = { id: 'tpl-a', name: 'A', items: [], isDefault: true };
   const tplB = { id: 'tpl-b', name: 'B', items: [], isDefault: false };
 

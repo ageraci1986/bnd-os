@@ -42,7 +42,7 @@ const FIXTURES_DIR = resolve(__dirname, '../fixtures');
 test.describe('Mail attachments @smoke', () => {
   test.skip(
     !process.env['E2E_MAIL_ATTACHMENTS'],
-    'requires E2E_MAIL_ATTACHMENTS=1 — signed-in user with an active, SMTP-configured mailbox, a reachable ClamAV daemon, and at least one received mail with a cached clean attachment (manual prerequisites, see file header)',
+    'requires E2E_MAIL_ATTACHMENTS=1 : signed-in user with an active, SMTP-configured mailbox, a reachable ClamAV daemon, and at least one received mail with a cached clean attachment (manual prerequisites, see file header)',
   );
 
   test('upload happy path: drop a clean file, it turns Prêt, and survives a draft reopen', async ({
@@ -192,7 +192,7 @@ test.describe('Mail attachments @smoke', () => {
  * runs before ClamAV is ever called. Gated separately since most local/dev
  * setups won't have the daemon reachable.
  */
-test.describe('Mail attachments — live ClamAV scan @smoke', () => {
+test.describe('Mail attachments : live ClamAV scan @smoke', () => {
   test.skip(
     !process.env['E2E_MAIL_ATTACHMENTS_CLAMAV'],
     'requires E2E_MAIL_ATTACHMENTS_CLAMAV=1 and a reachable ClamAV daemon (CLAMAV_HOST/CLAMAV_PORT) in addition to the E2E_MAIL_ATTACHMENTS prerequisites',

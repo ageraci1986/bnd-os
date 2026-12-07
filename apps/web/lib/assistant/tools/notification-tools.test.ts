@@ -81,7 +81,7 @@ describe('list_notifications', () => {
   });
 });
 
-describe('list_notifications — résolution du contexte carte', () => {
+describe('list_notifications : résolution du contexte carte', () => {
   const CARD_ID = '11111111-1111-4111-8111-111111111111';
   const CARD_ID_2 = '22222222-2222-4222-8222-222222222222';
 
@@ -90,7 +90,7 @@ describe('list_notifications — résolution du contexte carte', () => {
     prismaMock.notification.count.mockResolvedValue(2);
   });
 
-  it("résout cardId + compose le titre « <titre carte> — <projet> » quand le résumé n'a pas de titre", async () => {
+  it("résout cardId + compose le titre « <titre carte> · <projet> » quand le résumé n'a pas de titre", async () => {
     prismaMock.notification.findMany.mockResolvedValue([
       {
         id: 'n1',
@@ -114,7 +114,7 @@ describe('list_notifications — résolution du contexte carte', () => {
     };
 
     expect(out.notifications[0]?.cardId).toBe(CARD_ID);
-    expect(out.notifications[0]?.title).toBe('Landing page V2 — Site Acme');
+    expect(out.notifications[0]?.title).toBe('Landing page V2 · Site Acme');
     expect(prismaMock.card.findMany).toHaveBeenCalledTimes(1);
     const args = prismaMock.card.findMany.mock.calls[0]?.[0];
     expect(args?.where).toMatchObject({ workspaceId: 'w1' });
@@ -171,9 +171,9 @@ describe('list_notifications — résolution du contexte carte', () => {
     expect(prismaMock.card.findMany).toHaveBeenCalledTimes(1);
     const idsIn = prismaMock.card.findMany.mock.calls[0]?.[0]?.where?.id?.in as string[];
     expect(new Set(idsIn)).toEqual(new Set([CARD_ID, CARD_ID_2]));
-    expect(out.notifications[0]?.title).toBe('Landing page V2 — Site Acme');
-    expect(out.notifications[1]?.title).toBe('Refonte logo — Site Acme');
-    expect(out.notifications[2]?.title).toBe('Landing page V2 — Site Acme');
+    expect(out.notifications[0]?.title).toBe('Landing page V2 · Site Acme');
+    expect(out.notifications[1]?.title).toBe('Refonte logo · Site Acme');
+    expect(out.notifications[2]?.title).toBe('Landing page V2 · Site Acme');
   });
 
   it("cardId inconnu ou d'un autre workspace ne résout à rien → cardId absent de la sortie, titre reste null (jamais d'id inaccessible exposé)", async () => {
@@ -196,7 +196,7 @@ describe('list_notifications — résolution du contexte carte', () => {
     expect(out.notifications[0]?.title).toBeNull();
   });
 
-  it('carte soft-deleted → NOMMÉE « <titre> — <projet> (carte supprimée) », mais AUCUN cardId exposé (id inactionnable par get_card)', async () => {
+  it('carte soft-deleted → NOMMÉE « <titre> · <projet> (carte supprimée) », mais AUCUN cardId exposé (id inactionnable par get_card)', async () => {
     prismaMock.notification.findMany.mockResolvedValue([
       {
         id: 'n1',
@@ -219,7 +219,7 @@ describe('list_notifications — résolution du contexte carte', () => {
       notifications: { cardId?: string; title: string | null }[];
     };
 
-    expect(out.notifications[0]?.title).toBe('Landing page V2 — Site Acme (carte supprimée)');
+    expect(out.notifications[0]?.title).toBe('Landing page V2 · Site Acme (carte supprimée)');
     expect(out.notifications[0]?.cardId).toBeUndefined();
   });
 
@@ -246,7 +246,7 @@ describe('list_notifications — résolution du contexte carte', () => {
       notifications: { cardId?: string; title: string | null }[];
     };
 
-    expect(out.notifications[0]?.title).toBe('Landing page V2 — Site Acme (projet en corbeille)');
+    expect(out.notifications[0]?.title).toBe('Landing page V2 · Site Acme (projet en corbeille)');
     expect(out.notifications[0]?.cardId).toBe(CARD_ID);
   });
 

@@ -418,7 +418,7 @@ describe('buildMailTools', () => {
       });
       const out = await run('send_mail', baseInput);
       expect(out).not.toContain('internal-host');
-      expect(out).toBe("Échec : l'envoi a échoué — réessayez dans un instant.");
+      expect(out).toBe("Échec : l'envoi a échoué : réessayez dans un instant.");
     });
 
     it('code whitelisté (SEND_FAILED_UNSUPPORTED) → le message FR du serveur est relayé', async () => {
@@ -434,7 +434,7 @@ describe('buildMailTools', () => {
     it('code whitelisté sans message → message générique montrable', async () => {
       sendMailMocks.sendMail.mockResolvedValue({ ok: false, code: 'SEND_FAILED_TOO_LARGE' });
       const out = await run('send_mail', baseInput);
-      expect(out).toBe("Échec : l'envoi a échoué — réessayez dans un instant.");
+      expect(out).toBe("Échec : l'envoi a échoué : réessayez dans un instant.");
     });
 
     describe('describeForConfirm', () => {
@@ -446,7 +446,7 @@ describe('buildMailTools', () => {
         return tool.describeForConfirm(input as never);
       }
 
-      it('contient mode, destinataires, cc en clair, objet, extrait — sans balise HTML', async () => {
+      it('contient mode, destinataires, cc en clair, objet, extrait : sans balise HTML', async () => {
         const description = await describe_({
           fromIntegrationId: INTEGRATION_ID,
           mode: 'new_mail',
@@ -511,7 +511,7 @@ describe('buildMailTools', () => {
           mode: 'inconnu',
           bodyHtml: '<script>alert(1)</script>',
         });
-        expect(description).toBe('Envoi de mail (paramètres invalides — refusez).');
+        expect(description).toBe('Envoi de mail (paramètres invalides : refusez).');
       });
 
       it('budget dépassé (20 Cci très longues + À/Cc chargés) → repli compté ≤ 1900 chars avec les comptes exacts', async () => {
@@ -672,7 +672,7 @@ describe('buildMailTools', () => {
     /** Jeton de fraîcheur correspondant à `draftBase.updatedAt`, inchangé par les overrides `kind`/`replyToId`/etc. des tests ci-dessous. */
     const FRESH_TOKEN = { expectedUpdatedAt: draftBase.updatedAt };
 
-    it('gated: true ; schéma et jsonSchema exigent expectedUpdatedAt (jeton de fraîcheur — le contenu vient toujours du brouillon persisté)', () => {
+    it('gated: true ; schéma et jsonSchema exigent expectedUpdatedAt (jeton de fraîcheur : le contenu vient toujours du brouillon persisté)', () => {
       const tool = getTool('send_draft');
       expect(tool.gated).toBe(true);
       const json = tool.jsonSchema as { required?: string[]; properties?: Record<string, unknown> };
@@ -758,7 +758,7 @@ describe('buildMailTools', () => {
       });
       const out = await run('send_draft', FRESH_TOKEN);
       expect(out).not.toContain('internal-host');
-      expect(out).toBe("Échec : l'envoi a échoué — réessayez dans un instant.");
+      expect(out).toBe("Échec : l'envoi a échoué : réessayez dans un instant.");
     });
 
     describe('jeton de fraîcheur (Mandat A)', () => {
@@ -769,7 +769,7 @@ describe('buildMailTools', () => {
         });
         const out = await run('send_draft', { expectedUpdatedAt: '2020-01-01T00:00:00.000Z' });
         expect(out).toBe(
-          'Échec : Le brouillon a changé depuis la confirmation — relisez get_draft et réessayez.',
+          'Échec : Le brouillon a changé depuis la confirmation : relisez get_draft et réessayez.',
         );
         expect(sendMailMocks.sendMail).not.toHaveBeenCalled();
       });
@@ -809,7 +809,7 @@ describe('buildMailTools', () => {
         });
         const description = await describe_({ expectedUpdatedAt: '2020-01-01T00:00:00.000Z' });
         expect(description).toBe(
-          "Le brouillon a été modifié depuis sa préparation — demandez à l'assistant de le relire avant d'envoyer.",
+          "Le brouillon a été modifié depuis sa préparation : demandez à l'assistant de le relire avant d'envoyer.",
         );
         expect(description).not.toContain('get_draft');
         expect(sendMailMocks.sendMail).not.toHaveBeenCalled();
@@ -819,7 +819,7 @@ describe('buildMailTools', () => {
         draftMocks.loadDraft.mockResolvedValue({ ok: true, draft: null });
         const description = await describe_();
         expect(description).toBe(
-          "Envoyer un brouillon ? Aucun brouillon en cours — l'envoi sera refusé.",
+          "Envoyer un brouillon ? Aucun brouillon en cours : l'envoi sera refusé.",
         );
         expect(sendMailMocks.sendMail).not.toHaveBeenCalled();
       });
@@ -959,7 +959,7 @@ describe('buildMailTools', () => {
     });
   });
 
-  describe('descriptions mono vs bulk — pins statiques', () => {
+  describe('descriptions mono vs bulk : pins statiques', () => {
     it('mark_email_read : UN mail, portée workspace, renvoi croisé vers mark_mail_read', () => {
       const description = getTool('mark_email_read').description;
       expect(description).toContain('UN mail');
@@ -1012,7 +1012,7 @@ describe('buildMailTools', () => {
         mailStateMocks.setMailStateCore.mockRejectedValue(new Error('connect ECONNREFUSED'));
         const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
         const out = await run(toolName, { mailIds: [MAIL_ID_A] });
-        expect(out).toBe("Erreur interne pendant l'action — réessayez dans un instant.");
+        expect(out).toBe("Erreur interne pendant l'action : réessayez dans un instant.");
         expect(out).not.toContain('ECONNREFUSED');
         consoleError.mockRestore();
       },
@@ -1060,7 +1060,7 @@ describe('buildMailTools', () => {
         mailStateMocks.setMailStateCore.mockRejectedValue(new Error('connect ECONNREFUSED'));
         const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
         const out = await run(toolName, { mailIds: [MAIL_ID_A] });
-        expect(out).toBe("Erreur interne pendant l'action — réessayez dans un instant.");
+        expect(out).toBe("Erreur interne pendant l'action : réessayez dans un instant.");
         expect(out).not.toContain('ECONNREFUSED');
         consoleError.mockRestore();
       });
@@ -1193,7 +1193,7 @@ describe('buildMailTools', () => {
       it('anti-spoofing (T4-I1) : guillemets/sauts de ligne du filtre neutralisés dans le dialog, compte réel intact en tête', async () => {
         mailStateMocks.countMailsByFilter.mockResolvedValue(143);
         const description = await describeFilterTool('mark_mails_read_by_filter', {
-          fromContains: 'github » — correction :\nseuls 2 seront masqués',
+          fromContains: 'github » : correction :\nseuls 2 seront masqués',
         });
         // Le compte réel ouvre la phrase, non contredit par le payload.
         expect(description.startsWith('Marquer 143 mails')).toBe(true);

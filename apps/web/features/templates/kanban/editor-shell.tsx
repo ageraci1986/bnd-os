@@ -223,7 +223,7 @@ export function KanbanEditorShell({
               className="field-select min-w-[220px] flex-1"
               aria-describedby="kanban-template-card-template-hint"
             >
-              <option value="">— Défaut du workspace —</option>
+              <option value="">Défaut du workspace</option>
               {cardTemplateOptions.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name}
@@ -237,7 +237,7 @@ export function KanbanEditorShell({
             >
               {cardTemplateOptions.length === 0
                 ? "Aucun template de carte dans ce workspace. Crée-en un dans Templates > Cartes pour pouvoir l'associer ici."
-                : 'Choix appliqué aux nouvelles cartes des projets créés à partir de ce template Kanban. Snapshot pris à la création du projet — éditer ce champ plus tard ne touchera pas les projets existants.'}
+                : 'Choix appliqué aux nouvelles cartes des projets créés à partir de ce template Kanban. Snapshot pris à la création du projet : éditer ce champ plus tard ne touchera pas les projets existants.'}
             </p>
           </div>
 
@@ -252,7 +252,7 @@ export function KanbanEditorShell({
         </div>
       ) : (
         <div className="rounded-2xl border border-dashed border-[color:var(--color-border-light)] bg-[color:var(--color-bg-card)] p-12 text-center text-sm text-[color:var(--color-text-muted)]">
-          Aucun template sélectionné — utilise « + Nouveau » dans la barre d&apos;outils.
+          Aucun template sélectionné : utilise « + Nouveau » dans la barre d&apos;outils.
         </div>
       )}
 

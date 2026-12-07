@@ -201,7 +201,7 @@ export function buildTeamTools(ctx: AuthContext): ToolSpec[] {
         // DÉCLARATIVE, pas une question, même précédent que delete_client
         // avec projets actifs / delete_column sur « Bloqué ».
         if (parsed.data.userId === ctx.userId) {
-          return "Vous ne pouvez pas vous retirer vous-même — l'action sera refusée.";
+          return "Vous ne pouvez pas vous retirer vous-même : l'action sera refusée.";
         }
 
         const target = await prisma.membership.findUnique({

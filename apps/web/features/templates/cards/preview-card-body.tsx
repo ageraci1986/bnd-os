@@ -9,7 +9,7 @@ export function PreviewCardBody({ items }: PreviewCardBodyProps) {
   if (items.length === 0) {
     return (
       <p className="text-xs text-[color:var(--color-text-muted)]">
-        Aucun item — ajoute des champs, sections ou la description.
+        Aucun item : ajoute des champs, sections ou la description.
       </p>
     );
   }
@@ -105,7 +105,7 @@ function previewPlaceholder(field: CardTemplateInputItem): string {
     case 'longtext':
       return 'Lorem ipsum dolor sit amet…';
     case 'select':
-      return field.options?.[0] ?? '— Non défini —';
+      return field.options?.[0] ?? 'Non défini';
     case 'link':
       return 'https://example.com';
     case 'date':

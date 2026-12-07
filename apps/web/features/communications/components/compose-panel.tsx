@@ -303,7 +303,7 @@ export function ComposePanel({ mailboxes }: { readonly mailboxes: readonly Mailb
         </span>
         <div className="flex items-center gap-1">
           <button type="button" onClick={toggleMinimize} aria-label="Réduire" className="px-2">
-            —
+            −
           </button>
           <button type="button" onClick={onSaveDraftAndClose} aria-label="Fermer" className="px-2">
             ×

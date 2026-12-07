@@ -74,7 +74,7 @@ export function renderCommentNotificationEmail(params: CommentEmailParams): Comm
     commentUrl,
     ``,
     `Tu reçois cet email parce que tu es assigné à cette carte.`,
-    `— L'équipe BND OS`,
+    `L'équipe BND OS`,
   ].join('\n');
 
   const recipientE = escapeHtml(recipientFirstName);
@@ -148,7 +148,7 @@ export function renderCommentNotificationEmail(params: CommentEmailParams): Comm
               <hr style="border:0;border-top:1px solid ${BORDER_LIGHT};margin:0 0 16px 0;">
               <p style="margin:0;font-family:${FONT_STACK};font-size:11px;line-height:1.6;color:${TEXT_GHOST};">
                 Tu reçois cet email parce que tu es assigné à cette carte.<br>
-                — L'équipe BND OS
+                L'équipe BND OS
               </p>
             </td>
           </tr>

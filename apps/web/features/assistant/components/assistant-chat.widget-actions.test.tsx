@@ -45,13 +45,13 @@ function sseResponse(events: object[]): Response {
 
 const overviewData = { blockedCards: 1, dueTodayCards: 0, unreadMails: 0, unreadNotifications: 0 };
 
-describe('AssistantChat — canal d actions widgets (WidgetActions)', () => {
+describe('AssistantChat : canal d actions widgets (WidgetActions)', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
     renderWidgetMock.mockClear();
   });
 
-  it('passe {sendMessage, busy} à renderWidget — busy:true pendant le tour, busy:false une fois commité', async () => {
+  it('passe {sendMessage, busy} à renderWidget : busy:true pendant le tour, busy:false une fois commité', async () => {
     const encoder = new TextEncoder();
     let push!: (e: object) => void;
     let close!: () => void;
@@ -142,7 +142,7 @@ describe('AssistantChat — canal d actions widgets (WidgetActions)', () => {
     expect(screen.getByText('Marque comme lus ces mails : m1,m2')).toBeInTheDocument();
   });
 
-  it('identité de {sendMessage,busy} STABLE pendant la frappe (mandat B) — ne change que sur busy, jamais à chaque caractère tapé', async () => {
+  it('identité de {sendMessage,busy} STABLE pendant la frappe (mandat B) : ne change que sur busy, jamais à chaque caractère tapé', async () => {
     // Sans la ref (mandat B), `send` (donc `widgetActions`) changeait
     // d'identité à chaque frappe — un widget dépendant de `actions` dans un
     // tableau de deps d'effet (ex. autosave debouncé de MailDraftWidget)
@@ -173,7 +173,7 @@ describe('AssistantChat — canal d actions widgets (WidgetActions)', () => {
     expect(after).toBe(before);
   });
 
-  it('sendMessage capturé pendant busy:true est un no-op — même garde que le formulaire, pas de second POST', async () => {
+  it('sendMessage capturé pendant busy:true est un no-op : même garde que le formulaire, pas de second POST', async () => {
     const encoder = new TextEncoder();
     let push!: (e: object) => void;
     // Flux volontairement jamais fermé : le tour reste `busy` indéfiniment.

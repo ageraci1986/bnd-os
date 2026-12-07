@@ -91,7 +91,7 @@ describe('AssistantChat', () => {
   it('affiche l erreur renvoyée par le serveur', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue(
       sseResponse([
-        { type: 'error', message: 'Le modèle est très sollicité — réessayez dans un instant.' },
+        { type: 'error', message: 'Le modèle est très sollicité : réessayez dans un instant.' },
       ]),
     );
     render(<AssistantChat csrfToken="tok" firstName="Angelo" />);
@@ -147,7 +147,7 @@ describe('AssistantChat', () => {
     // volontairement.
     expect(
       screen.getByText(
-        'La réponse a été interrompue (délai dépassé ou coupure serveur) — réessayez ou découpez la demande.',
+        'La réponse a été interrompue (délai dépassé ou coupure serveur) : réessayez ou découpez la demande.',
       ),
     ).toBeInTheDocument();
   });
@@ -175,12 +175,12 @@ describe('AssistantChat', () => {
       expect(screen.getByText('Bloquées')).toBeInTheDocument();
       expect(
         screen.getByText(
-          '(Réponse interrompue avant le texte final — les éléments ci-dessous ont été conservés.)',
+          '(Réponse interrompue avant le texte final : les éléments ci-dessous ont été conservés.)',
         ),
       ).toBeInTheDocument();
       expect(
         screen.getByText(
-          'La réponse a été interrompue (délai dépassé ou coupure serveur) — réessayez ou découpez la demande.',
+          'La réponse a été interrompue (délai dépassé ou coupure serveur) : réessayez ou découpez la demande.',
         ),
       ).toBeInTheDocument();
     });
@@ -201,7 +201,7 @@ describe('AssistantChat', () => {
       });
       expect(
         screen.queryByText(
-          'La réponse a été interrompue (délai dépassé ou coupure serveur) — réessayez ou découpez la demande.',
+          'La réponse a été interrompue (délai dépassé ou coupure serveur) : réessayez ou découpez la demande.',
         ),
       ).not.toBeInTheDocument();
     });
@@ -209,7 +209,7 @@ describe('AssistantChat', () => {
     it('événement `error` du serveur → seul son message est affiché, jamais le message d’interruption générique', async () => {
       vi.spyOn(globalThis, 'fetch').mockResolvedValue(
         sseResponse([
-          { type: 'error', message: 'Le modèle est très sollicité — réessayez dans un instant.' },
+          { type: 'error', message: 'Le modèle est très sollicité : réessayez dans un instant.' },
         ]),
       );
       render(<AssistantChat csrfToken="tok" firstName="Angelo" />);
@@ -222,7 +222,7 @@ describe('AssistantChat', () => {
       expect(screen.getAllByRole('alert')).toHaveLength(1);
       expect(
         screen.queryByText(
-          'La réponse a été interrompue (délai dépassé ou coupure serveur) — réessayez ou découpez la demande.',
+          'La réponse a été interrompue (délai dépassé ou coupure serveur) : réessayez ou découpez la demande.',
         ),
       ).not.toBeInTheDocument();
     });
@@ -337,7 +337,7 @@ describe('AssistantChat', () => {
     });
   });
 
-  it('verrouille les deux boutons au premier clic — un seul POST /confirm', async () => {
+  it('verrouille les deux boutons au premier clic : un seul POST /confirm', async () => {
     const confirmId = 'e'.repeat(32);
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation((url) => {
       if (String(url).endsWith('/api/assistant/confirm')) {
@@ -529,7 +529,7 @@ describe('AssistantChat', () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText('Impossible de transmettre la réponse — réessayez.'),
+        screen.getByText('Impossible de transmettre la réponse : réessayez.'),
       ).toBeInTheDocument();
     });
   });
@@ -615,7 +615,7 @@ describe('AssistantChat', () => {
           type: 'confirm_request',
           id: confirmId,
           tool: 'send_mail',
-          description: 'Envoyer un mail à a@b.test — objet « Bonjour » : Salut…',
+          description: 'Envoyer un mail à a@b.test : objet « Bonjour » : Salut…',
         },
       ]),
     );
@@ -662,7 +662,7 @@ describe('AssistantChat', () => {
     }
   });
 
-  it('borne le fil affiché à 80 entrées — les plus anciennes sortent', async () => {
+  it('borne le fil affiché à 80 entrées : les plus anciennes sortent', async () => {
     let call = 0;
     vi.spyOn(globalThis, 'fetch').mockImplementation(() => {
       call += 1;
@@ -813,7 +813,7 @@ describe('AssistantChat', () => {
     }
   });
 
-  describe('accueil — briefing digéré + KPI (Plan 4 Task 3, données serveur)', () => {
+  describe('accueil : briefing digéré + KPI (Plan 4 Task 3, données serveur)', () => {
     it('sans prop `overview` : brief statique inchangé', () => {
       render(<AssistantChat csrfToken="tok" firstName="Angelo" />);
       expect(
@@ -851,7 +851,7 @@ describe('AssistantChat', () => {
       );
     });
 
-    it('colore la partie « bloquée(s) » avec le token danger — même token que KpiCards', () => {
+    it('colore la partie « bloquée(s) » avec le token danger : même token que KpiCards', () => {
       render(
         <AssistantChat
           csrfToken="tok"

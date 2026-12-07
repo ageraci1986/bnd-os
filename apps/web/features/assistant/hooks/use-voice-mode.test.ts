@@ -122,7 +122,7 @@ describe('useVoiceMode', () => {
   it('erreur route transcribe → notice avec le message serveur', async () => {
     (fetch as ReturnType<typeof vi.fn>).mockResolvedValue(
       new Response(
-        JSON.stringify({ ok: false, message: 'Transcription indisponible — réessayez.' }),
+        JSON.stringify({ ok: false, message: 'Transcription indisponible : réessayez.' }),
         { status: 502 },
       ),
     );

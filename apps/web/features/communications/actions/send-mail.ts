@@ -302,7 +302,7 @@ export async function sendMail(raw: SendMailInput): Promise<SendMailResult> {
     } else if (err instanceof GraphReplyAttachmentsUnsupportedError) {
       code = 'SEND_FAILED_UNSUPPORTED';
       message =
-        'Les pièces jointes ne sont pas prises en charge en réponse/transfert via Exchange dans cette version — utilise le mode « Nouveau message ».';
+        'Les pièces jointes ne sont pas prises en charge en réponse/transfert via Exchange dans cette version : utilise le mode « Nouveau message ».';
       sendErrorDetail = message;
     } else {
       const raw = err instanceof Error ? err.message : 'Send failed';
@@ -318,7 +318,7 @@ export async function sendMail(raw: SendMailInput): Promise<SendMailResult> {
         code = 'SEND_FAILED';
         // Message curé : l'erreur brute du transport (SMTP/Graph) peut
         // contenir hôtes, adresses ou détails d'infrastructure.
-        message = "L'envoi a échoué — vérifiez la connexion de la boîte et réessayez.";
+        message = "L'envoi a échoué : vérifiez la connexion de la boîte et réessayez.";
         sendErrorDetail = raw;
       }
     }

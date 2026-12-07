@@ -156,7 +156,7 @@ describe('rememberFact', () => {
 
     const out = await rememberFact(ctx, 'Aime le café');
 
-    expect(out).toEqual({ ok: false, message: 'Impossible d’enregistrer le fait — réessayez.' });
+    expect(out).toEqual({ ok: false, message: 'Impossible d’enregistrer le fait : réessayez.' });
     expect(prismaMock.assistantMemory.create).toHaveBeenCalledTimes(3);
   });
 

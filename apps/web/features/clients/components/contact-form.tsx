@@ -216,7 +216,7 @@ function ContactFields({
         <span className="field-label">RACI</span>
         <input type="hidden" name="raci" value={raci} />
         <div className="mt-1 flex gap-1.5">
-          <RaciButton value="" current={raci} setRaci={setRaci} label="—" />
+          <RaciButton value="" current={raci} setRaci={setRaci} label="·" />
           {RACI_VALUES.map((r) => (
             <RaciButton key={r} value={r} current={raci} setRaci={setRaci} label={raciLabelFr(r)} />
           ))}

@@ -57,7 +57,7 @@ describe('runBlockedCardsScan', () => {
     expect(runStep).toHaveBeenNthCalledWith(2, 'notify-ws-1', expect.any(Function));
   });
 
-  it('feeds notify with the list RETURNED by the scan step — never a re-call of reconcile', async () => {
+  it('feeds notify with the list RETURNED by the scan step : never a re-call of reconcile', async () => {
     const cards: NewlyBlockedCard[] = [
       { cardId: 'card-1', title: 'One', projectId: 'proj-1' },
       { cardId: 'card-2', title: 'Two', projectId: 'proj-2' },
@@ -167,7 +167,7 @@ describe('runBlockedCardsScan', () => {
   });
 });
 
-describe('blockedCardsScan (Inngest wiring — id/cron pinned)', () => {
+describe('blockedCardsScan (Inngest wiring : id/cron pinned)', () => {
   // Same rationale as morning-briefing.ts: no @inngest/test harness in the
   // repo, so `runBlockedCardsScan` above carries the real behavior coverage.
   // This only pins the cron wiring.

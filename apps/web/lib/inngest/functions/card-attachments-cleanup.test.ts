@@ -80,7 +80,7 @@ describe('runCardAttachmentsCleanup', () => {
   });
 });
 
-describe('cardAttachmentsCleanup (Inngest wiring — pinned)', () => {
+describe('cardAttachmentsCleanup (Inngest wiring : pinned)', () => {
   it('runs hourly at minute 15', () => {
     expect(cardAttachmentsCleanup.id()).toBe('card-attachments-cleanup');
     expect(cardAttachmentsCleanup.opts.triggers).toEqual([{ cron: '15 * * * *' }]);

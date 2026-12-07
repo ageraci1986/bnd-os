@@ -12,18 +12,18 @@ import type {
 export const MAX_TOOL_ROUNDS = 10;
 
 const STUCK_MESSAGE =
-  'Je tourne en rond sur cette demande — pouvez-vous reformuler ou la découper ?';
+  'Je tourne en rond sur cette demande : pouvez-vous reformuler ou la découper ?';
 const REFUSAL_MESSAGE = 'Je ne peux pas aider sur ce point.';
 const DECLINED_OUTPUT =
-  "Action refusée par l'utilisateur — elle n'a PAS été exécutée. Ne pas réessayer sans nouvelle demande explicite.";
+  "Action refusée par l'utilisateur : elle n'a PAS été exécutée. Ne pas réessayer sans nouvelle demande explicite.";
 const ADMIN_ONLY_OUTPUT =
   'Refusé : cette action est réservée aux administrateurs du workspace. Ne pas réessayer.';
-const CONFIRM_UNAVAILABLE_OUTPUT = 'Confirmation indisponible — action non exécutée.';
-const TRUNCATED_OUTPUT = 'Tour interrompu (limite de tokens atteinte) — action non exécutée.';
+const CONFIRM_UNAVAILABLE_OUTPUT = 'Confirmation indisponible : action non exécutée.';
+const TRUNCATED_OUTPUT = 'Tour interrompu (limite de tokens atteinte) : action non exécutée.';
 const DEADLINE_SUFFIX =
-  '\n\nJe me suis arrêté avant la fin (temps imparti écoulé) — dis « continue » pour poursuivre.';
+  '\n\nJe me suis arrêté avant la fin (temps imparti écoulé) : dis « continue » pour poursuivre.';
 const DEADLINE_STANDALONE =
-  "Le temps imparti pour ce tour est écoulé — j'ai déjà exécuté des actions ci-dessus. Dis « continue » pour poursuivre.";
+  "Le temps imparti pour ce tour est écoulé : j'ai déjà exécuté des actions ci-dessus. Dis « continue » pour poursuivre.";
 
 /** Contexte sans humain pour répondre (jobs) : on refuse, toujours. */
 export const autoDeny: Confirmer = async () => false;

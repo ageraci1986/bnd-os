@@ -311,7 +311,7 @@ function buildByFilterDescribe(
     if (!parsed.success) return fallback;
     const count = await countMailsByFilter(ctx, parsed.data, op);
     if (count === 0) {
-      return `Aucun mail ne correspond (${describeFilter(parsed.data)}) — rien ne sera fait.`;
+      return `Aucun mail ne correspond (${describeFilter(parsed.data)}) : rien ne sera fait.`;
     }
     return phrase(count, describeFilter(parsed.data));
   };
@@ -325,9 +325,9 @@ function buildByFilterDescribe(
 function describeArchiveConfirm(total: number, owned: number): string {
   const label = `${total} mail${pluralS(total)}`;
   if (owned === total) {
-    return `Archiver ${label} de vos boîtes dans BND OS ? (archivage local — ${MAIL_LOCAL_NOTE})`;
+    return `Archiver ${label} de vos boîtes dans BND OS ? (archivage local : ${MAIL_LOCAL_NOTE})`;
   }
-  return `Archiver ${label} ? Seuls ${owned} vous appartiennent et seront archivés (les autres seront ignorés). (archivage local — ${MAIL_LOCAL_NOTE})`;
+  return `Archiver ${label} ? Seuls ${owned} vous appartiennent et seront archivés (les autres seront ignorés). (archivage local : ${MAIL_LOCAL_NOTE})`;
 }
 
 function describeDeleteConfirm(total: number, owned: number): string {
@@ -398,7 +398,7 @@ function buildMailStateHandler(
 const SEND_FAILURE_MESSAGES: Partial<
   Record<Extract<SendMailResult, { ok: false }>['code'], string>
 > = {
-  RATE_LIMIT: "quota d'envoi atteint — réessayez plus tard.",
+  RATE_LIMIT: "quota d'envoi atteint : réessayez plus tard.",
   MAILBOX_NOT_FOUND: 'boîte introuvable ou non connectée.',
   SMTP_NOT_CONFIGURED: 'SMTP non configuré pour cette boîte.',
   TOO_MANY_RECIPIENTS: 'trop de destinataires (max 20).',
@@ -420,7 +420,7 @@ function describeSendFailure(result: Extract<SendMailResult, { ok: false }>): st
     // Phrase FR complète rédigée côté send-mail.ts — relayée telle quelle.
     return result.message;
   }
-  return "l'envoi a échoué — réessayez dans un instant.";
+  return "l'envoi a échoué : réessayez dans un instant.";
 }
 
 /**
@@ -486,13 +486,13 @@ function buildSendDescription(v: DescribableSend): string {
     );
   }
   segments.push(`objet « ${subject} »`);
-  const full = `${segments.join(' — ')} : ${excerptOf(v.bodyHtml)}`;
+  const full = `${segments.join(' · ')} : ${excerptOf(v.bodyHtml)}`;
   if (full.length <= CONFIRM_DESCRIPTION_MAX_CHARS) return full;
   // Repli compté : au-delà du budget, on remplace le détail par des
   // comptes exacts plutôt que de laisser la route couper la fin (Cci).
   const ccCount = v.ccRecipients?.length ?? 0;
   const bccCount = v.bccRecipients?.length ?? 0;
-  return `Envoyer un mail (${modeLabel}) à ${v.toRecipients.length} destinataires, ${ccCount} en copie, ${bccCount} en copie cachée — liste trop longue pour être affichée intégralement : refusez si vous ne les avez pas dictés vous-même — objet « ${subject} »`;
+  return `Envoyer un mail (${modeLabel}) à ${v.toRecipients.length} destinataires, ${ccCount} en copie, ${bccCount} en copie cachée : liste trop longue pour être affichée intégralement : refusez si vous ne les avez pas dictés vous-même : objet « ${subject} »`;
 }
 
 /**
@@ -519,7 +519,7 @@ async function refuseIfDraftExists(overwriteExisting: boolean | undefined): Prom
   if (overwriteExisting === true) return null;
   const existing = await loadDraft();
   if (existing.draft === null) return null;
-  return `Échec : un brouillon existe déjà (objet « ${existing.draft.subject} ») — demander confirmation à l'utilisateur puis rappeler avec overwriteExisting: true.`;
+  return `Échec : un brouillon existe déjà (objet « ${existing.draft.subject} ») : demander confirmation à l'utilisateur puis rappeler avec overwriteExisting: true.`;
 }
 
 /**
@@ -696,7 +696,7 @@ export function buildMailTools(ctx: AuthContext): ToolSpec[] {
         // description, et le repli generique `describeAction` (run-turn.ts)
         // sérialiserait le bodyHtml brut dans le dialog.
         const parsed = sendMailInputSchema.safeParse(input);
-        if (!parsed.success) return 'Envoi de mail (paramètres invalides — refusez).';
+        if (!parsed.success) return 'Envoi de mail (paramètres invalides : refusez).';
         const v: SendMailToolInput = parsed.data;
         return buildSendDescription(v);
       },
@@ -773,11 +773,11 @@ export function buildMailTools(ctx: AuthContext): ToolSpec[] {
         // local (même rationnel que send_mail/archive_mail/delete_mail).
         const parsed = sendDraftInputSchema.safeParse(input);
         if (!parsed.success) {
-          return 'Envoyer un brouillon ? paramètres invalides — refusez.';
+          return 'Envoyer un brouillon ? paramètres invalides : refusez.';
         }
         const { draft } = await loadDraft();
         if (draft === null) {
-          return "Envoyer un brouillon ? Aucun brouillon en cours — l'envoi sera refusé.";
+          return "Envoyer un brouillon ? Aucun brouillon en cours : l'envoi sera refusé.";
         }
         if (draft.updatedAt !== parsed.data.expectedUpdatedAt) {
           // Déclaratif, pas impératif : décrit ce qui VA se passer au moment
@@ -785,7 +785,7 @@ export function buildMailTools(ctx: AuthContext): ToolSpec[] {
           // l'exécution (course possible entre confirmation et clic Autoriser).
           // Rédigé pour un HUMAIN (c'est lui qui lit ce dialog) : pas de nom
           // de tool, une action concrète à sa portée (revue M2).
-          return "Le brouillon a été modifié depuis sa préparation — demandez à l'assistant de le relire avant d'envoyer.";
+          return "Le brouillon a été modifié depuis sa préparation : demandez à l'assistant de le relire avant d'envoyer.";
         }
         return buildSendDescription({
           mode: draft.kind,
@@ -805,7 +805,7 @@ export function buildMailTools(ctx: AuthContext): ToolSpec[] {
             // et l'exécution de ce handler — jamais envoyer un contenu que
             // l'utilisateur n'a pas vu au moment où il a autorisé l'action.
             return failure(
-              'Le brouillon a changé depuis la confirmation — relisez get_draft et réessayez.',
+              'Le brouillon a changé depuis la confirmation : relisez get_draft et réessayez.',
             );
           }
           const result = await sendMail({
@@ -948,7 +948,7 @@ export function buildMailTools(ctx: AuthContext): ToolSpec[] {
         'archive',
         'Archiver des mails ? (données invalides)',
         (count, label) =>
-          `Archiver ${count} mail${pluralS(count)} (${label}) ? (archivage local — ${MAIL_LOCAL_NOTE})`,
+          `Archiver ${count} mail${pluralS(count)} (${label}) ? (archivage local : ${MAIL_LOCAL_NOTE})`,
       ),
       handler: async (input) =>
         safeMutation('archive_mails_by_filter', async () => {

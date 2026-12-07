@@ -12,7 +12,7 @@ export function ComingSoon({ title, phase, description }: ComingSoonProps) {
   return (
     <div className="mx-auto max-w-2xl">
       <p className="text-[12px] font-bold uppercase tracking-[1.5px] text-[color:var(--color-text-muted)]">
-        Bientôt — {phase}
+        Bientôt · {phase}
       </p>
       <h1 className="bnd-title mt-3">{title}</h1>
       <p className="mt-3 max-w-prose text-[15px] leading-relaxed text-[color:var(--color-text-muted)]">
@@ -23,7 +23,7 @@ export function ComingSoon({ title, phase, description }: ComingSoonProps) {
         role="status"
       >
         Cette section n&apos;est pas encore implémentée. Le shell, le filtre client global et
-        l&apos;auth fonctionnent déjà — la suite arrive avec sa propre PR.
+        l&apos;auth fonctionnent déjà : la suite arrive avec sa propre PR.
       </div>
     </div>
   );

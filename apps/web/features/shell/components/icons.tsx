@@ -161,8 +161,8 @@ export function StarFilledIcon(p: Props) {
  */
 export function StarGradientIcon(p: Props) {
   const gradientId = 'nx-star-gradient';
-  const gradientFrom = '#8b2be2'; // theme-exempt: dégradé de marque fixe de l'icône
-  const gradientTo = '#ff2a6d'; // theme-exempt: dégradé de marque fixe de l'icône
+  const gradientFrom = '#1a4bff'; // theme-exempt: dégradé de marque fixe de l'icône
+  const gradientTo = '#ff2e63'; // theme-exempt: dégradé de marque fixe de l'icône
   return (
     <svg {...base} {...p} fill={`url(#${gradientId})`} stroke="none">
       <defs>

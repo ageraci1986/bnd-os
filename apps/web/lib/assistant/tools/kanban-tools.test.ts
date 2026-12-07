@@ -166,7 +166,7 @@ describe('buildKanbanTools', () => {
       columnId: COLUMN_ID,
       title: 'X',
     });
-    expect(out).toBe("Erreur interne pendant l'action — réessayez dans un instant.");
+    expect(out).toBe("Erreur interne pendant l'action : réessayez dans un instant.");
     expect(out).not.toContain('supabase.co');
     // Log serveur redigé : étiquette du tool uniquement, jamais l'erreur brute.
     expect(consoleError).toHaveBeenCalledWith('[assistant] tool mutation error', {
@@ -184,7 +184,7 @@ describe('buildKanbanTools', () => {
       targetColumnId: COLUMN_ID,
       targetIndex: 0,
     });
-    expect(out).toBe('Échec : session expirée — reconnectez-vous.');
+    expect(out).toBe('Échec : session expirée : reconnectez-vous.');
   });
 
   it('safeMutation : NotFoundError (code NOT_FOUND) → message périmètre, sans fuite du resource name', async () => {
@@ -779,21 +779,21 @@ describe('buildKanbanTools', () => {
       where: { AND: [{ id: PROJECT_ID, workspaceId: ctx.workspaceId, deletedAt: null }, {}] },
       select: { name: true, _count: { select: { cards: { where: { deletedAt: null } } } } },
     });
-    expect(found).toBe('Supprimer le projet « Campagne été » (3 cartes) — restaurable 30 jours ?');
+    expect(found).toBe('Supprimer le projet « Campagne été » (3 cartes) : restaurable 30 jours ?');
 
     prismaMocks.project.findFirst.mockResolvedValueOnce({
       name: 'Solo',
       _count: { cards: 1 },
     });
     const singular = await describe({ projectId: PROJECT_ID });
-    expect(singular).toBe('Supprimer le projet « Solo » (1 carte) — restaurable 30 jours ?');
+    expect(singular).toBe('Supprimer le projet « Solo » (1 carte) : restaurable 30 jours ?');
 
     prismaMocks.project.findFirst.mockResolvedValueOnce(null);
     const missing = await describe({ projectId: PROJECT_ID });
     expect(missing).toBe('Supprimer un projet introuvable dans ce workspace ?');
   });
 
-  it('delete_project : describeForConfirm re-valide l’input BRUT — {} ou id structuré ({not:null}) → libellé prudent SANS aucun appel prisma', async () => {
+  it('delete_project : describeForConfirm re-valide l’input BRUT : {} ou id structuré ({not:null}) → libellé prudent SANS aucun appel prisma', async () => {
     // Le gate précède la validation Zod du registry : sans re-parse local,
     // Prisma 6 ignorerait `id: undefined` (findFirst → PREMIER projet du
     // workspace) et accepterait un objet comme filtre structuré — le dialog
@@ -812,7 +812,7 @@ describe('buildKanbanTools', () => {
     expect(scopeMocks.loadUserScope).not.toHaveBeenCalled();
   });
 
-  it('delete_project : describeForConfirm applique le scope restricted (AND scopedProjectWhere) — hors scope → libellé « introuvable », nom réel jamais présent', async () => {
+  it('delete_project : describeForConfirm applique le scope restricted (AND scopedProjectWhere) : hors scope → libellé « introuvable », nom réel jamais présent', async () => {
     const describe = getTool('delete_project').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;
@@ -977,7 +977,7 @@ describe('buildKanbanTools', () => {
     expect(missing).toBe('Supprimer une colonne introuvable dans ce workspace ?');
   });
 
-  it('delete_column : describeForConfirm re-valide l’input BRUT — {} ou id structuré → libellé prudent SANS aucun appel prisma', async () => {
+  it('delete_column : describeForConfirm re-valide l’input BRUT : {} ou id structuré → libellé prudent SANS aucun appel prisma', async () => {
     const describe = getTool('delete_column').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;
@@ -993,7 +993,7 @@ describe('buildKanbanTools', () => {
     expect(scopeMocks.loadUserScope).not.toHaveBeenCalled();
   });
 
-  it('delete_column : describeForConfirm applique le scope restricted via le join projet — hors scope → « introuvable », nom réel jamais présent', async () => {
+  it('delete_column : describeForConfirm applique le scope restricted via le join projet : hors scope → « introuvable », nom réel jamais présent', async () => {
     const describe = getTool('delete_column').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;

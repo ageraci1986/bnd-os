@@ -90,7 +90,7 @@ export function MemoryPanel({ entries, csrfToken }: MemoryPanelProps) {
 
       {entries.length === 0 ? (
         <p className="text-sm text-[color:var(--color-text-muted)]">
-          L&apos;assistant n&apos;a encore rien retenu — dites-lui « retiens que… » dans la
+          L&apos;assistant n&apos;a encore rien retenu : dites-lui « retiens que… » dans la
           conversation.
         </p>
       ) : (

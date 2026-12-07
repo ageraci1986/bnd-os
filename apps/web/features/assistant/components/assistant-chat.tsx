@@ -209,11 +209,11 @@ export function AssistantChat({ csrfToken, firstName, overview, notices }: Assis
           // 404/409 : course avec le timeout serveur (voir confirm-store) — le
           // dialog est déjà résolu ou en passe de l'être, rien à signaler.
           if (res.status === 404 || res.status === 409) return;
-          setError('Impossible de transmettre la réponse — réessayez.');
+          setError('Impossible de transmettre la réponse : réessayez.');
           setAnswering(null); // déverrouille pour permettre un nouvel essai
         }
       } catch {
-        setError('Impossible de transmettre la réponse — réessayez.');
+        setError('Impossible de transmettre la réponse : réessayez.');
         setAnswering(null);
       }
     },
@@ -306,7 +306,7 @@ export function AssistantChat({ csrfToken, firstName, overview, notices }: Assis
         });
         if (!res.ok || res.body === null) {
           const payload = (await res.json().catch(() => null)) as { message?: string } | null;
-          setError(payload?.message ?? 'Une erreur est survenue — réessayez.');
+          setError(payload?.message ?? 'Une erreur est survenue : réessayez.');
           return;
         }
         reader = res.body.getReader();
@@ -376,7 +376,7 @@ export function AssistantChat({ csrfToken, firstName, overview, notices }: Assis
           // on les commite quand même, avec un texte de repli, plutôt que de
           // les faire disparaître.
           commit(
-            '(Réponse interrompue avant le texte final — les éléments ci-dessous ont été conservés.)',
+            '(Réponse interrompue avant le texte final : les éléments ci-dessous ont été conservés.)',
             widgets,
           );
         }
@@ -386,7 +386,7 @@ export function AssistantChat({ csrfToken, firstName, overview, notices }: Assis
         // et ne jamais doubler un message déjà posé par un événement `error`.
         if (!sawTerminal) {
           setError(
-            'La réponse a été interrompue (délai dépassé ou coupure serveur) — réessayez ou découpez la demande.',
+            'La réponse a été interrompue (délai dépassé ou coupure serveur) : réessayez ou découpez la demande.',
           );
         }
       } catch (err) {
@@ -394,7 +394,7 @@ export function AssistantChat({ csrfToken, firstName, overview, notices }: Assis
         const isAbort = (err as { name?: string } | null)?.name === 'AbortError';
         if (!isAbort) {
           if (accumulated !== '') commit(accumulated, widgets);
-          setError('Connexion interrompue — réessayez.');
+          setError('Connexion interrompue : réessayez.');
         }
       } finally {
         // Fin de réponse : vocaliser le reliquat sans délimiteur final.
@@ -584,7 +584,7 @@ export function AssistantChat({ csrfToken, firstName, overview, notices }: Assis
       <div ref={listRef} className="flex w-full flex-1 flex-col gap-2 overflow-y-auto">
         {/* Seul le texte commité est annoncé (région live par bulle) : la réponse
             finale est lue une fois, sans spammer les lecteurs d'écran à chaque
-            chunk streamé. Les widgets restent HORS de toute région live — un
+            chunk streamé. Les widgets restent HORS de toute région live : un
             board ou une liste de mails serait lu ligne à ligne alors que le
             texte de l'assistant porte déjà l'information ; leurs liens restent
             pleinement accessibles (pas d'aria-hidden). */}
@@ -649,13 +649,13 @@ export function AssistantChat({ csrfToken, firstName, overview, notices }: Assis
                 className="text-xs font-bold uppercase tracking-wide"
                 style={{ color: 'var(--color-accent-text)' }}
               >
-                ⚡ Confirmation — {CONFIRM_TOOL_LABELS[pendingConfirm.tool] ?? pendingConfirm.tool}
+                ⚡ Confirmation · {CONFIRM_TOOL_LABELS[pendingConfirm.tool] ?? pendingConfirm.tool}
               </p>
               <p className="mt-1 break-words text-[color:var(--color-text-main)]">
                 {pendingConfirm.description}
               </p>
               <p id={escNoteId} className="sr-only">
-                La touche Échap ne ferme pas cette demande — répondez avec Autoriser ou Refuser.
+                La touche Échap ne ferme pas cette demande : répondez avec Autoriser ou Refuser.
                 Sans réponse, elle sera refusée automatiquement.
               </p>
               <div className="mt-3 flex gap-2">

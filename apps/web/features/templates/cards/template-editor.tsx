@@ -52,7 +52,7 @@ export function TemplateEditor({
           onClick={() => onToggleDefault(!isDefault)}
           title={
             isDefault
-              ? 'Template par défaut — cliquer pour retirer'
+              ? 'Template par défaut : cliquer pour retirer'
               : 'Marquer comme template par défaut'
           }
           aria-label={

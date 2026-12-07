@@ -97,7 +97,7 @@ function FieldInput({
             flush(next);
           }}
         >
-          <option value="">— Non défini —</option>
+          <option value="">Non défini</option>
           {field.options?.map((opt) => (
             <option key={opt} value={opt}>
               {opt}

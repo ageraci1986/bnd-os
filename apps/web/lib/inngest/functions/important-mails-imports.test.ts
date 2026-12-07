@@ -47,7 +47,7 @@ function assertNoForbiddenImports(filename: string) {
   expect(source).not.toMatch(/\brunTurn\b/);
 }
 
-describe('Inngest functions — no provider/registry import (pinned)', () => {
+describe('Inngest functions : no provider/registry import (pinned)', () => {
   it('important-mails.ts imports neither @nexushub/agent, provider, nor registry', () => {
     assertNoForbiddenImports('important-mails.ts');
   });

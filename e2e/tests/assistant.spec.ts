@@ -80,7 +80,7 @@ async function createTestCard(
 }
 
 test.describe('Assistant @e2e', () => {
-  test('(a) accueil — hello, KPI, orbe idle, puis briefing scripté', async ({ page }) => {
+  test('(a) accueil : hello, KPI, orbe idle, puis briefing scripté', async ({ page }) => {
     await signIn(page);
     await page.goto('/assistant');
 
@@ -106,7 +106,7 @@ test.describe('Assistant @e2e', () => {
     await expect(page.getByTestId('kpi-cards')).toHaveCount(2);
   });
 
-  test('(b) Allow — delete_card gated → effet réel en DB', async ({ page }) => {
+  test('(b) Allow : delete_card gated → effet réel en DB', async ({ page }) => {
     await signIn(page);
     const { cardId, projectId, title } = await createTestCard(page);
 
@@ -127,7 +127,7 @@ test.describe('Assistant @e2e', () => {
     await expect(page.getByText(title, { exact: true })).toHaveCount(0);
   });
 
-  test('(c) Deny — aucune mutation, carte toujours présente', async ({ page }) => {
+  test('(c) Deny : aucune mutation, carte toujours présente', async ({ page }) => {
     await signIn(page);
     const { cardId, projectId, title } = await createTestCard(page);
 
@@ -150,10 +150,10 @@ test.describe('Assistant @e2e', () => {
     await expect(page.getByText(title, { exact: true })).toBeVisible();
   });
 
-  test('(d) Timeout — aucune réponse → refus automatique après 120 s', async ({ page }) => {
+  test('(d) Timeout : aucune réponse → refus automatique après 120 s', async ({ page }) => {
     test.skip(
       process.env['E2E_ASSISTANT_TIMEOUT'] !== '1',
-      'Set E2E_ASSISTANT_TIMEOUT=1 to run this — it waits out the real 120s server timeout ' +
+      'Set E2E_ASSISTANT_TIMEOUT=1 to run this : it waits out the real 120s server timeout ' +
         '(confirm-store.ts DEFAULT_TIMEOUT_MS) and is excluded from a normal (a)/(b)/(c) run.',
     );
     test.setTimeout(200_000);

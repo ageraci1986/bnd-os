@@ -278,7 +278,7 @@ function ChecklistDefaultsField({
       <div className="mt-1 grid gap-1.5">
         {items.length === 0 ? (
           <p className="rounded-md border border-dashed border-[color:var(--color-border-light)] px-3 py-2 text-[11px] text-[color:var(--color-text-muted)]">
-            Aucun item par défaut — la section sera vide à la création.
+            Aucun item par défaut : la section sera vide à la création.
           </p>
         ) : null}
         {items.map((opt, idx) => (

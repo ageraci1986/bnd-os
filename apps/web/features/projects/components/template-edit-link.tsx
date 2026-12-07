@@ -10,7 +10,7 @@ export function TemplateEditLink({ templateId }: { readonly templateId: string |
   if (!templateId) {
     return (
       <p className="mt-1 text-[10px] text-[color:var(--color-text-muted)]">
-        Aucun template appliqué —{' '}
+        Aucun template appliqué :{' '}
         <Link href="/templates/cards" className="underline hover:text-[color:var(--color-text)]">
           Gérer les templates
         </Link>

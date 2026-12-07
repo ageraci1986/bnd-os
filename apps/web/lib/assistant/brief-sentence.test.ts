@@ -52,7 +52,7 @@ describe('briefSentence', () => {
     );
   });
 
-  it('tout-à-zéro produit quand même une phrase (pas de garde ici — au caller de décider de sauter)', () => {
+  it('tout-à-zéro produit quand même une phrase (pas de garde ici : au caller de décider de sauter)', () => {
     expect(briefSentence(overview())).toBe("0 tâche due aujourd'hui · 0 mail non lu");
   });
 });

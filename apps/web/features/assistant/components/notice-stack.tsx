@@ -90,7 +90,7 @@ export function NoticeStack({ notices, actions }: NoticeStackProps) {
           key={notice.id}
           role="group"
           aria-label="Notice de l'assistant"
-          className="flex w-full items-center gap-2.5 rounded-2xl border border-[color:rgba(139,43,226,0.18)] bg-[image:var(--accent-gradient-soft)] px-3.5 py-2.5"
+          className="flex w-full items-center gap-2.5 rounded-2xl border border-[color:rgba(26,75,255,0.18)] bg-[image:var(--accent-gradient-soft)] px-3.5 py-2.5"
         >
           <span aria-hidden="true" className="text-sm">
             🔔
@@ -103,7 +103,7 @@ export function NoticeStack({ notices, actions }: NoticeStackProps) {
               type="button"
               className={PILL_GRAD}
               disabled={actions.busy}
-              aria-label={`En discuter — ${notice.message}`}
+              aria-label={`En discuter : ${notice.message}`}
               onClick={() => handleDiscuss(notice)}
             >
               En discuter
@@ -112,7 +112,7 @@ export function NoticeStack({ notices, actions }: NoticeStackProps) {
           <button
             type="button"
             className={PILL_GHOST}
-            aria-label={`Ignorer — ${notice.message}`}
+            aria-label={`Ignorer : ${notice.message}`}
             onClick={() => handleIgnore(notice)}
           >
             Ignorer

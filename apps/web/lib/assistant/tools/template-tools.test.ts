@@ -242,7 +242,7 @@ describe('buildTemplateTools', () => {
     expect(fail).toBe('Échec : Les templates système ne peuvent pas être supprimés.');
   });
 
-  it('delete_template : describeForConfirm re-valide l’input BRUT — invalide → libellé prudent SANS appel DB', async () => {
+  it('delete_template : describeForConfirm re-valide l’input BRUT : invalide → libellé prudent SANS appel DB', async () => {
     const describe = getTool('delete_template').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;
@@ -256,7 +256,7 @@ describe('buildTemplateTools', () => {
     expect(prismaMocks.kanbanTemplate.findFirst).not.toHaveBeenCalled();
   });
 
-  it('delete_template : describeForConfirm — template introuvable en DB (ou hors workspace) → libellé prudent', async () => {
+  it('delete_template : describeForConfirm : template introuvable en DB (ou hors workspace) → libellé prudent', async () => {
     const describe = getTool('delete_template').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;
@@ -269,7 +269,7 @@ describe('buildTemplateTools', () => {
     expect(out).toBe('Supprimer un template introuvable dans ce workspace ?');
   });
 
-  it('delete_template : describeForConfirm — template système (isBuiltin) → phrase DÉCLARATIVE de refus', async () => {
+  it('delete_template : describeForConfirm : template système (isBuiltin) → phrase DÉCLARATIVE de refus', async () => {
     const describe = getTool('delete_template').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;
@@ -279,12 +279,12 @@ describe('buildTemplateTools', () => {
     });
     const out = await describe({ templateId: TEMPLATE_ID });
     expect(out).toBe(
-      'Le template « Standard » est un template système — la suppression sera refusée.',
+      'Le template « Standard » est un template système : la suppression sera refusée.',
     );
     expect(out).not.toContain('?');
   });
 
-  it('delete_template : describeForConfirm — template normal → question de confirmation avec rappel copy-on-create', async () => {
+  it('delete_template : describeForConfirm : template normal → question de confirmation avec rappel copy-on-create', async () => {
     const describe = getTool('delete_template').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;

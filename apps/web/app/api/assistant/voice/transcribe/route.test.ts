@@ -36,13 +36,13 @@ describe('POST /api/assistant/voice/transcribe', () => {
     mocks.transcribeAudio.mockResolvedValue('bonjour');
   });
 
-  it('401 sans session — sans consommer le budget rate-limit', async () => {
+  it('401 sans session : sans consommer le budget rate-limit', async () => {
     mocks.getAuthContext.mockResolvedValue(null);
     expect((await POST(makeReq(new Uint8Array(4)))).status).toBe(401);
     expect(mocks.check).not.toHaveBeenCalled();
   });
 
-  it('403 sans CSRF valide — sans consommer le budget rate-limit', async () => {
+  it('403 sans CSRF valide : sans consommer le budget rate-limit', async () => {
     mocks.assertCsrfHeader.mockRejectedValue(new Error('csrf'));
     expect((await POST(makeReq(new Uint8Array(4)))).status).toBe(403);
     expect(mocks.check).not.toHaveBeenCalled();
@@ -72,7 +72,7 @@ describe('POST /api/assistant/voice/transcribe', () => {
     expect((await POST(makeReq(new Uint8Array(0)))).status).toBe(400);
   });
 
-  it('503 quand la voix n’est pas configurée — message générique', async () => {
+  it('503 quand la voix n’est pas configurée : message générique', async () => {
     mocks.transcribeAudio.mockRejectedValue(new SttNotConfiguredError('x'));
     const res = await POST(makeReq(new Uint8Array(4)));
     expect(res.status).toBe(503);

@@ -119,7 +119,7 @@ describe('buildTeamTools', () => {
     expect(schema.safeParse({ email: 'bob@x.com', role: 'admin' }).success).toBe(true);
   });
 
-  it('invite_member : describeForConfirm — input brut invalide → libellé prudent sans appel core/DB', () => {
+  it('invite_member : describeForConfirm : input brut invalide → libellé prudent sans appel core/DB', () => {
     const describe = getTool('invite_member').describeForConfirm as (
       input: unknown,
     ) => string | Promise<string>;
@@ -139,7 +139,7 @@ describe('buildTeamTools', () => {
     expect(prismaMocks.membership.findUnique).not.toHaveBeenCalled();
   });
 
-  it('invite_member : describeForConfirm — email normalisé (trim+lowercase) affiché, comme le core l’enverra', () => {
+  it('invite_member : describeForConfirm : email normalisé (trim+lowercase) affiché, comme le core l’enverra', () => {
     const describe = getTool('invite_member').describeForConfirm as (
       input: unknown,
     ) => string | Promise<string>;
@@ -148,7 +148,7 @@ describe('buildTeamTools', () => {
     expect(out).not.toContain('Bob@X.com ');
   });
 
-  it('invite_member : describeForConfirm — rôle user, phrase standard', () => {
+  it('invite_member : describeForConfirm : rôle user, phrase standard', () => {
     const describe = getTool('invite_member').describeForConfirm as (
       input: unknown,
     ) => string | Promise<string>;
@@ -158,7 +158,7 @@ describe('buildTeamTools', () => {
     );
   });
 
-  it('invite_member : describeForConfirm — rôle admin, mention accès complet', () => {
+  it('invite_member : describeForConfirm : rôle admin, mention accès complet', () => {
     const describe = getTool('invite_member').describeForConfirm as (
       input: unknown,
     ) => string | Promise<string>;
@@ -189,7 +189,7 @@ describe('buildTeamTools', () => {
     expect(out).toBe('Échec : Impossible : ce membre est le dernier Admin de l’espace.');
   });
 
-  it('change_member_role : describeForConfirm — input brut invalide → libellé prudent SANS aucun appel DB', async () => {
+  it('change_member_role : describeForConfirm : input brut invalide → libellé prudent SANS aucun appel DB', async () => {
     const describe = getTool('change_member_role').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;
@@ -203,7 +203,7 @@ describe('buildTeamTools', () => {
     expect(prismaMocks.membership.findUnique).not.toHaveBeenCalled();
   });
 
-  it('change_member_role : describeForConfirm — membre introuvable en DB → libellé prudent', async () => {
+  it('change_member_role : describeForConfirm : membre introuvable en DB → libellé prudent', async () => {
     const describe = getTool('change_member_role').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;
@@ -217,7 +217,7 @@ describe('buildTeamTools', () => {
     expect(out).toBe("Changer le rôle d'un membre introuvable dans ce workspace ?");
   });
 
-  it('change_member_role : describeForConfirm — cas normal, lit le rôle actuel + prénom réels en DB', async () => {
+  it('change_member_role : describeForConfirm : cas normal, lit le rôle actuel + prénom réels en DB', async () => {
     const describe = getTool('change_member_role').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;
@@ -229,7 +229,7 @@ describe('buildTeamTools', () => {
     expect(out).toBe('Changer le rôle de Alice : User → Viewer ?');
   });
 
-  it('change_member_role : describeForConfirm — nouveau rôle admin → mention accès complet', async () => {
+  it('change_member_role : describeForConfirm : nouveau rôle admin → mention accès complet', async () => {
     const describe = getTool('change_member_role').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;
@@ -243,7 +243,7 @@ describe('buildTeamTools', () => {
     );
   });
 
-  it('change_member_role : describeForConfirm — prénom absent en DB → libellé de repli neutre', async () => {
+  it('change_member_role : describeForConfirm : prénom absent en DB → libellé de repli neutre', async () => {
     const describe = getTool('change_member_role').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;
@@ -255,7 +255,7 @@ describe('buildTeamTools', () => {
     expect(out).toContain('ce membre');
   });
 
-  it('change_member_role : describeForConfirm — auto-modification (userId === ctx.userId) → phrase spécifique', async () => {
+  it('change_member_role : describeForConfirm : auto-modification (userId === ctx.userId) → phrase spécifique', async () => {
     const describe = getTool('change_member_role').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;
@@ -289,7 +289,7 @@ describe('buildTeamTools', () => {
     expect(out).toBe('Échec : Impossible : ce membre est le dernier Admin de l’espace.');
   });
 
-  it('remove_member : describeForConfirm — input brut invalide → libellé prudent SANS aucun appel DB', async () => {
+  it('remove_member : describeForConfirm : input brut invalide → libellé prudent SANS aucun appel DB', async () => {
     const describe = getTool('remove_member').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;
@@ -303,7 +303,7 @@ describe('buildTeamTools', () => {
     expect(prismaMocks.membership.findUnique).not.toHaveBeenCalled();
   });
 
-  it('remove_member : describeForConfirm — membre introuvable en DB → libellé prudent', async () => {
+  it('remove_member : describeForConfirm : membre introuvable en DB → libellé prudent', async () => {
     const describe = getTool('remove_member').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;
@@ -313,7 +313,7 @@ describe('buildTeamTools', () => {
     expect(out).toBe("Retirer un membre introuvable de l'espace de travail ?");
   });
 
-  it('remove_member : describeForConfirm — cas normal, lit prénom + rôle réels en DB', async () => {
+  it('remove_member : describeForConfirm : cas normal, lit prénom + rôle réels en DB', async () => {
     const describe = getTool('remove_member').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;
@@ -329,12 +329,12 @@ describe('buildTeamTools', () => {
     expect(out).toBe("Retirer Alice (User) de l'espace de travail ?");
   });
 
-  it('remove_member : describeForConfirm — vous-même (userId === ctx.userId) → phrase déclarative, SANS lookup DB', async () => {
+  it('remove_member : describeForConfirm : vous-même (userId === ctx.userId) → phrase déclarative, SANS lookup DB', async () => {
     const describe = getTool('remove_member').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;
     const out = await describe({ userId: ctx.userId });
-    expect(out).toBe("Vous ne pouvez pas vous retirer vous-même — l'action sera refusée.");
+    expect(out).toBe("Vous ne pouvez pas vous retirer vous-même : l'action sera refusée.");
     expect(out).not.toContain('?');
     expect(prismaMocks.membership.findUnique).not.toHaveBeenCalled();
   });

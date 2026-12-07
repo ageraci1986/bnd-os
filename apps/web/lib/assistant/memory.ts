@@ -110,12 +110,12 @@ export async function loadMemories(ctx: AuthContext): Promise<readonly MemoryEnt
 function validateFact(fact: string): { ok: true; fact: string } | { ok: false; message: string } {
   const trimmed = fact.replace(/\s+/g, ' ').trim();
   if (trimmed === '') {
-    return { ok: false, message: 'Le fait est vide — rien à retenir.' };
+    return { ok: false, message: 'Le fait est vide : rien à retenir.' };
   }
   if (trimmed.length > MEMORY_FACT_MAX_CHARS) {
     return {
       ok: false,
-      message: `Ce fait est trop long (max ${MEMORY_FACT_MAX_CHARS} caractères) — un petit fait par entrée.`,
+      message: `Ce fait est trop long (max ${MEMORY_FACT_MAX_CHARS} caractères) : un petit fait par entrée.`,
     };
   }
   return { ok: true, fact: trimmed };
@@ -157,7 +157,7 @@ export async function rememberFact(
   if (count >= MEMORY_MAX_FACTS) {
     return {
       ok: false,
-      message: 'Mémoire pleine — consolidez ou supprimez des faits avant d’en ajouter.',
+      message: 'Mémoire pleine : consolidez ou supprimez des faits avant d’en ajouter.',
     };
   }
 
@@ -178,7 +178,7 @@ export async function rememberFact(
       if (prismaErrorCode(err) !== 'P2002') throw err;
     }
   }
-  return { ok: false, message: 'Impossible d’enregistrer le fait — réessayez.' };
+  return { ok: false, message: 'Impossible d’enregistrer le fait : réessayez.' };
 }
 
 /** Premier nom libre dérivé du slug de base : base, puis base-2, base-3… */

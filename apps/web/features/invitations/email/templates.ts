@@ -75,7 +75,7 @@ export function renderInvitationEmail(params: InvitationEmailParams): Invitation
     ``,
     `Si vous n'avez pas demandé cette invitation, ignorez ce message.`,
     ``,
-    `— L'équipe BND OS`,
+    `L'équipe BND OS`,
   ].join('\n');
 
   /* ---------- HTML email ----------------------------------------------- */
@@ -142,7 +142,7 @@ export function renderInvitationEmail(params: InvitationEmailParams): Invitation
               </h1>
               <p style="margin:0;font-family:${FONT_STACK};font-size:15px;line-height:1.55;color:${TEXT_MUTED};">
                 <strong style="color:${TEXT_MAIN};font-weight:700;">${inviterE}</strong> vous invite à rejoindre l'espace de travail
-                <strong style="color:${TEXT_MAIN};font-weight:700;">${workspaceE}</strong> sur BND OS —
+                <strong style="color:${TEXT_MAIN};font-weight:700;">${workspaceE}</strong> sur BND OS :
                 la plateforme qui réunit clients, projets et communications dans un seul endroit.
               </p>
             </td>
@@ -194,11 +194,11 @@ export function renderInvitationEmail(params: InvitationEmailParams): Invitation
             <td class="nh-px" style="padding:28px 40px 32px 40px;">
               <hr style="border:0;border-top:1px solid ${BORDER_LIGHT};margin:0 0 20px 0;">
               <p style="margin:0;font-family:${FONT_STACK};font-size:11px;line-height:1.6;color:${TEXT_GHOST};">
-                Si vous n'avez pas demandé cette invitation, vous pouvez ignorer ce message en toute sécurité —
+                Si vous n'avez pas demandé cette invitation, vous pouvez ignorer ce message en toute sécurité :
                 aucun compte ne sera créé sans votre intervention.
               </p>
               <p style="margin:14px 0 0 0;font-family:${FONT_STACK};font-size:11px;color:${TEXT_GHOST};">
-                — L'équipe BND OS
+                L'équipe BND OS
               </p>
             </td>
           </tr>

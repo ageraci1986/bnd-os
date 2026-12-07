@@ -54,16 +54,14 @@ export function TemplateToolbar({
             }}
             className="flex min-w-[260px] items-center gap-3 rounded-sm border border-[color:var(--color-border-light)] bg-[color:var(--color-bg-muted)] px-4 py-2.5 text-[15px] font-extrabold tracking-[-0.3px]"
           >
-            <span className="flex-1 truncate text-left">
-              {selected?.name ?? '— Aucun template —'}
-            </span>
+            <span className="flex-1 truncate text-left">{selected?.name ?? 'Aucun template'}</span>
             <span className="text-xs text-[color:var(--color-text-muted)]">▾</span>
           </button>
           {open ? (
             <div className="absolute left-0 right-0 z-20 mt-1 max-h-72 overflow-auto rounded-xl border border-[color:var(--color-border-light)] bg-[color:var(--color-bg-card)] p-1.5 shadow-lg">
               {templates.length === 0 ? (
                 <p className="px-3 py-2 text-xs text-[color:var(--color-text-muted)]">
-                  Aucun template — utilise « + Nouveau template ».
+                  Aucun template : utilise « + Nouveau template ».
                 </p>
               ) : (
                 templates.map((t) => (
@@ -77,7 +75,7 @@ export function TemplateToolbar({
                     }}
                     className={`flex w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-sm ${
                       t.id === selectedId
-                        ? 'bg-[rgba(139,43,226,0.12)] font-semibold'
+                        ? 'bg-[color:var(--color-bg-muted)] font-semibold'
                         : 'hover:bg-[color:var(--color-bg-muted)]'
                     }`}
                   >

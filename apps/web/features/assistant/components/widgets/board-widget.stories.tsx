@@ -28,7 +28,7 @@ export const Nominal: Story = {
   args: {
     data: {
       id: 'project-1',
-      name: 'Refonte site vitrine — Acme',
+      name: 'Refonte site vitrine : Acme',
       columns: [
         {
           id: 'col-todo',

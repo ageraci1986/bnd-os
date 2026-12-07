@@ -63,17 +63,17 @@ describe('createMemoryAction', () => {
   it('maps a core failure to status error, without revalidating', async () => {
     mocks.rememberFact.mockResolvedValueOnce({
       ok: false,
-      message: 'Le fait est vide — rien à retenir.',
+      message: 'Le fait est vide : rien à retenir.',
     });
     const result = await createMemoryAction({ status: 'idle' }, buildFormData({ fact: '' }));
-    expect(result).toEqual({ status: 'error', message: 'Le fait est vide — rien à retenir.' });
+    expect(result).toEqual({ status: 'error', message: 'Le fait est vide : rien à retenir.' });
     expect(mocks.revalidatePath).not.toHaveBeenCalled();
   });
 
   it('treats a missing fact field as an empty string', async () => {
     mocks.rememberFact.mockResolvedValueOnce({
       ok: false,
-      message: 'Le fait est vide — rien à retenir.',
+      message: 'Le fait est vide : rien à retenir.',
     });
     await createMemoryAction({ status: 'idle' }, buildFormData({}));
     expect(mocks.rememberFact).toHaveBeenCalledWith(CTX, '');

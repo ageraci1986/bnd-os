@@ -12,7 +12,7 @@ export async function signIn(page: Page): Promise<void> {
   const password = process.env['E2E_USER_PASSWORD'];
   if (email === undefined || email === '' || password === undefined || password === '') {
     throw new Error(
-      'E2E_USER_EMAIL / E2E_USER_PASSWORD requis pour signIn() — définissez-les dans votre env locale (jamais commités).',
+      'E2E_USER_EMAIL / E2E_USER_PASSWORD requis pour signIn() : définissez-les dans votre env locale (jamais commités).',
     );
   }
 

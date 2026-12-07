@@ -219,7 +219,7 @@ describe('runScanCardAttachment', () => {
   });
 });
 
-describe('scanCardAttachment (Inngest wiring — pinned)', () => {
+describe('scanCardAttachment (Inngest wiring : pinned)', () => {
   it('is triggered by card-attachment/uploaded with bounded retries and concurrency', () => {
     expect(scanCardAttachment.id()).toBe('scan-card-attachment');
     expect(scanCardAttachment.opts.triggers).toEqual([{ event: 'card-attachment/uploaded' }]);

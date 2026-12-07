@@ -50,12 +50,12 @@ export function useVoiceMode(props: UseVoiceModeProps) {
         message?: string;
       } | null;
       if (!res.ok) {
-        setNotice(payload?.message ?? 'Transcription indisponible — réessayez.');
+        setNotice(payload?.message ?? 'Transcription indisponible : réessayez.');
         return;
       }
       const transcript = payload?.transcript?.trim() ?? '';
       if (transcript === '') {
-        setNotice("Je n'ai rien entendu — réessaie en parlant après avoir appuyé.");
+        setNotice("Je n'ai rien entendu : réessaie en parlant après avoir appuyé.");
         return;
       }
       // Confirmation gated en attente : le transcript est d'abord proposé
@@ -63,7 +63,7 @@ export function useVoiceMode(props: UseVoiceModeProps) {
       if (propsRef.current.onVoiceConfirm(transcript)) return;
       propsRef.current.onTranscript(transcript);
     } catch {
-      setNotice('Transcription indisponible — réessayez.');
+      setNotice('Transcription indisponible : réessayez.');
     } finally {
       setTranscribing(false);
     }
@@ -84,7 +84,7 @@ export function useVoiceMode(props: UseVoiceModeProps) {
     // charge déjà). Notice one-shot : réémise à chaque échec, effacée dès le
     // prochain pressStart (réussi ou non — voir setNotice(null) en tête).
     if (result === 'unavailable') {
-      setNotice('Micro indisponible — vérifie qu’aucune autre app ne l’utilise et réessaie.');
+      setNotice('Micro indisponible : vérifie qu’aucune autre app ne l’utilise et réessaie.');
     }
   }, [queue, recorder]);
 

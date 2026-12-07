@@ -43,7 +43,7 @@ function assertNoForbiddenImports(filename: string) {
   expect(source).not.toMatch(/\brunTurn\b/);
 }
 
-describe('Inngest card-attachment functions — no provider/registry import (pinned)', () => {
+describe('Inngest card-attachment functions : no provider/registry import (pinned)', () => {
   it('scan-card-attachment.ts imports neither @nexushub/agent, provider, nor registry', () => {
     assertNoForbiddenImports('scan-card-attachment.ts');
   });

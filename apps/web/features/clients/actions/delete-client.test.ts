@@ -103,7 +103,7 @@ describe('deleteClient', () => {
     expect(prismaTransaction).not.toHaveBeenCalled();
   });
 
-  it('refuses deletion (PRD §10 #14) when active projects remain — singular', async () => {
+  it('refuses deletion (PRD §10 #14) when active projects remain : singular', async () => {
     clientFindFirst.mockResolvedValue({ id: VALID_UUID, _count: { projects: 1 } });
     const result = await deleteClient({ status: 'idle' }, buildForm(VALID_UUID));
     expect(result).toEqual({
@@ -113,7 +113,7 @@ describe('deleteClient', () => {
     expect(prismaTransaction).not.toHaveBeenCalled();
   });
 
-  it('refuses deletion when active projects remain — plural', async () => {
+  it('refuses deletion when active projects remain : plural', async () => {
     clientFindFirst.mockResolvedValue({ id: VALID_UUID, _count: { projects: 4 } });
     const result = await deleteClient({ status: 'idle' }, buildForm(VALID_UUID));
     expect(result).toEqual({

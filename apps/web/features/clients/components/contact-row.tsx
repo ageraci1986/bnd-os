@@ -58,7 +58,7 @@ export function ContactRow({ csrfToken, contact }: ContactRowProps) {
           ) : null}
         </p>
         <p className="truncate text-xs text-[color:var(--color-text-muted)]">
-          {contact.email ?? '—'}
+          {contact.email ?? '·'}
           {contact.phone ? ` · ${contact.phone}` : ''}
         </p>
       </div>
@@ -69,7 +69,7 @@ export function ContactRow({ csrfToken, contact }: ContactRowProps) {
             {raciLabelFr(contact.raci)}
           </Tag>
         ) : (
-          <span className="text-xs text-[color:var(--color-text-muted)]">—</span>
+          <span className="text-xs text-[color:var(--color-text-muted)]">·</span>
         )}
       </div>
 

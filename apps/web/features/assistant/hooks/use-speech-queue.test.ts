@@ -224,7 +224,7 @@ describe('useSpeechQueue', () => {
     expect(FakeAudioContext.sources[0]!.start).toHaveBeenCalledTimes(1);
   });
 
-  it('ferme le AudioContext au démontage — pas lors d’un simple stop()', async () => {
+  it('ferme le AudioContext au démontage : pas lors d’un simple stop()', async () => {
     const { result, unmount } = renderHook(() => useSpeechQueue('t'));
     act(() => result.current.enqueue('Phrase.'));
     await waitFor(() => expect(result.current.speaking).toBe(false));

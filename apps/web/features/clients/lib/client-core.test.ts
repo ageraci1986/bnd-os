@@ -298,7 +298,7 @@ describe('deleteClientCore', () => {
     expect(prismaMock.$transaction).not.toHaveBeenCalled();
   });
 
-  it('refuses deletion (ADR #14) when active projects remain — singular', async () => {
+  it('refuses deletion (ADR #14) when active projects remain : singular', async () => {
     prismaMock.client.findFirst.mockResolvedValueOnce({ id: CLIENT_ID, _count: { projects: 1 } });
     const result = await deleteClientCore(adminCtx, { clientId: CLIENT_ID });
     expect(result).toEqual({
@@ -308,7 +308,7 @@ describe('deleteClientCore', () => {
     expect(prismaMock.$transaction).not.toHaveBeenCalled();
   });
 
-  it('refuses deletion (ADR #14) when active projects remain — plural', async () => {
+  it('refuses deletion (ADR #14) when active projects remain : plural', async () => {
     prismaMock.client.findFirst.mockResolvedValueOnce({ id: CLIENT_ID, _count: { projects: 4 } });
     const result = await deleteClientCore(adminCtx, { clientId: CLIENT_ID });
     expect(result).toEqual({

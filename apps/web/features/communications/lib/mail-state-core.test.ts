@@ -45,7 +45,7 @@ beforeEach(() => {
   vi.clearAllMocks();
 });
 
-describe('setMailStateCore — Viewer refusal', () => {
+describe('setMailStateCore : Viewer refusal', () => {
   it('refuses a Viewer without touching the DB', async () => {
     const result = await setMailStateCore(viewerCtx, { mailIds: [MAIL_A], op: 'read' });
 
@@ -55,7 +55,7 @@ describe('setMailStateCore — Viewer refusal', () => {
   });
 });
 
-describe('setMailStateCore — input validation', () => {
+describe('setMailStateCore : input validation', () => {
   it('refuses an empty mailIds list without touching the DB', async () => {
     const result = await setMailStateCore(adminCtx, { mailIds: [], op: 'read' });
 
@@ -92,7 +92,7 @@ describe('setMailStateCore — input validation', () => {
   });
 });
 
-describe('setMailStateCore — where clause (owner-only)', () => {
+describe('setMailStateCore : where clause (owner-only)', () => {
   it('scopes to workspace, non-deleted, and the caller-owned integration', async () => {
     prismaMock.emailMessage.updateMany.mockResolvedValue({ count: 2 });
 
@@ -109,7 +109,7 @@ describe('setMailStateCore — where clause (owner-only)', () => {
     });
   });
 
-  it('does NOT filter on archivedAt — read/unread must work on archived mails too', async () => {
+  it('does NOT filter on archivedAt : read/unread must work on archived mails too', async () => {
     prismaMock.emailMessage.updateMany.mockResolvedValue({ count: 1 });
 
     await setMailStateCore(adminCtx, { mailIds: [MAIL_A], op: 'unread' });
@@ -119,7 +119,7 @@ describe('setMailStateCore — where clause (owner-only)', () => {
   });
 });
 
-describe('setMailStateCore — data per op', () => {
+describe('setMailStateCore : data per op', () => {
   it.each([
     ['read', { isRead: true }],
     ['unread', { isRead: false }],
@@ -152,7 +152,7 @@ describe('setMailStateCore — data per op', () => {
   });
 });
 
-describe('setMailStateCore — skipped count', () => {
+describe('setMailStateCore : skipped count', () => {
   it('reports skipped = fournis - count when some mails are not owned/found', async () => {
     prismaMock.emailMessage.updateMany.mockResolvedValue({ count: 1 });
 
@@ -176,7 +176,7 @@ describe('setMailStateCore — skipped count', () => {
   });
 });
 
-describe('setMailStateCore — audit', () => {
+describe('setMailStateCore : audit', () => {
   it.each([
     ['read', 'mail_marked_read'],
     ['unread', 'mail_marked_unread'],
@@ -205,7 +205,7 @@ describe('setMailStateCore — audit', () => {
   );
 });
 
-describe('setMailStateCore — DB failure propagation', () => {
+describe('setMailStateCore : DB failure propagation', () => {
   it('rejects when updateMany fails, without recording an audit entry', async () => {
     prismaMock.emailMessage.updateMany.mockRejectedValue(new Error('db down'));
 
@@ -237,7 +237,7 @@ describe('MailFilterSchema', () => {
     expect(MailFilterSchema.safeParse({ fromContains: 'x'.repeat(121) }).success).toBe(false);
   });
 
-  it("folder : enum strict 'inbox' | 'sent' — pas de texte libre ni de variante de casse (T4-M2)", () => {
+  it("folder : enum strict 'inbox' | 'sent' : pas de texte libre ni de variante de casse (T4-M2)", () => {
     expect(MailFilterSchema.safeParse({ folder: 'sent' }).success).toBe(true);
     expect(MailFilterSchema.safeParse({ folder: 'Inbox' }).success).toBe(false);
     expect(MailFilterSchema.safeParse({ folder: 'spam' }).success).toBe(false);
@@ -305,7 +305,7 @@ describe('setMailStateByFilterCore', () => {
     expect(call?.where?.integration).toEqual({ ownerUserId: USER_ID });
   });
 
-  it("archive : n'archive que les non-archivés (archivedAt null au where) — compte cohérent avec le describe", async () => {
+  it("archive : n'archive que les non-archivés (archivedAt null au where) : compte cohérent avec le describe", async () => {
     prismaMock.emailMessage.updateMany.mockResolvedValue({ count: 5 });
 
     await setMailStateByFilterCore(adminCtx, { filter: { folder: 'inbox' }, op: 'archive' });

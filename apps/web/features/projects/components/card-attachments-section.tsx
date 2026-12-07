@@ -304,7 +304,7 @@ export function CardAttachmentsSection({
             Ajouter des fichiers
           </button>
           <p id={hintId} className="nx-attachments__hint">
-            ou glissez-les ici · Images, vidéos, PDF, Office, txt, csv, zip — 50 Mo max
+            ou glissez-les ici · Images, vidéos, PDF, Office, txt, csv, zip · 50 Mo max
           </p>
           <input
             ref={inputRef}

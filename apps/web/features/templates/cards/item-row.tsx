@@ -56,11 +56,11 @@ export function ItemRow({ item, isEditing, onEdit, onRemove }: ItemRowProps) {
       onClick={() => onEdit(item.id)}
       className={`group flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm ${
         isEditing
-          ? 'border-[color:var(--color-accent-primary)] bg-[rgba(139,43,226,0.06)]'
+          ? 'border-[color:var(--color-accent-primary)] bg-[rgba(26,75,255,0.06)]'
           : isSection
             ? 'border-dashed border-[color:var(--color-border-light)] bg-[color:var(--color-bg-card)]'
             : isDesc || isChecklist
-              ? 'border-[color:var(--color-accent-primary)]/30 bg-[rgba(139,43,226,0.06)]/50'
+              ? 'border-[color:var(--color-accent-primary)]/30 bg-[rgba(26,75,255,0.06)]/50'
               : 'border-[color:var(--color-border-light)] bg-[color:var(--color-bg-muted)]'
       }`}
     >

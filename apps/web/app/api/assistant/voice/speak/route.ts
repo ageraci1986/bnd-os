@@ -24,7 +24,7 @@ export async function POST(req: Request): Promise<Response> {
   const limit = await getRateLimiter('assistant_voice_tts').check(ctx.userId);
   if (!limit.success) {
     return Response.json(
-      { ok: false, message: 'Trop de requêtes vocales — patientez un instant.' },
+      { ok: false, message: 'Trop de requêtes vocales : patientez un instant.' },
       { status: 429 },
     );
   }
@@ -47,7 +47,7 @@ export async function POST(req: Request): Promise<Response> {
       );
     }
     return Response.json(
-      { ok: false, message: 'Synthèse vocale indisponible — réessayez.' },
+      { ok: false, message: 'Synthèse vocale indisponible : réessayez.' },
       { status: 502 },
     );
   }

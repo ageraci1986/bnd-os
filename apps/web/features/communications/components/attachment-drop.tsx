@@ -121,7 +121,7 @@ export function AttachmentDrop({ items, totalBytes, onDrop, onRemove, disabled =
                   ({formatBytes(it.sizeBytes)})
                 </span>
                 <StatusGlyph item={it} />
-                <span className="sr-only"> — {statusText(it)}</span>
+                <span className="sr-only"> : {statusText(it)}</span>
               </span>
               <button
                 type="button"

@@ -550,12 +550,12 @@ function FieldCell({
     case 'dueDate':
       return (
         <span className="truncate text-[11px] text-[color:var(--color-text-muted)]">
-          {card.dueDate ? `📅 ${formatDate(card.dueDate)}` : '—'}
+          {card.dueDate ? `📅 ${formatDate(card.dueDate)}` : '·'}
         </span>
       );
     case 'assignees':
       if (card.assignees.length === 0) {
-        return <span className="text-[11px] text-[color:var(--color-text-ghost)]">—</span>;
+        return <span className="text-[11px] text-[color:var(--color-text-ghost)]">·</span>;
       }
       return (
         <div className="flex min-w-0 -space-x-1.5">
@@ -578,13 +578,13 @@ function FieldCell({
     case 'checklist':
       return (
         <span className="text-[11px] text-[color:var(--color-text-muted)]">
-          {card.checklistTotal > 0 ? `☑ ${card.checklistChecked}/${card.checklistTotal}` : '—'}
+          {card.checklistTotal > 0 ? `☑ ${card.checklistChecked}/${card.checklistTotal}` : '·'}
         </span>
       );
     case 'template':
       return (
         <span className="truncate text-[11px] text-[color:var(--color-text-muted)]">
-          {card.templateName ? `▤ ${card.templateName}` : '—'}
+          {card.templateName ? `▤ ${card.templateName}` : '·'}
         </span>
       );
   }

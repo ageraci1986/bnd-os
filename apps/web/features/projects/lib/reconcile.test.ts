@@ -180,7 +180,7 @@ describe('reconcileOverdueRouting', () => {
     });
   });
 
-  it('is idempotent — already-blocked cards with stale dates do nothing on second pass', async () => {
+  it('is idempotent : already-blocked cards with stale dates do nothing on second pass', async () => {
     cardFindMany.mockResolvedValueOnce([
       {
         id: 'c1',
@@ -248,7 +248,7 @@ describe('applyAutoArchive', () => {
   });
 });
 
-describe('reconcileBeforeRead — notices on the read path (grouped review fix 1)', () => {
+describe('reconcileBeforeRead : notices on the read path (grouped review fix 1)', () => {
   // `reconcileOverdueRouting` and `applyAutoArchive` run in Promise.all and
   // both hit `prisma.card.findMany`, so `mockResolvedValueOnce` ordering is
   // fragile. Dispatch on the `where` shape instead: the archive query filters

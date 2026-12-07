@@ -34,7 +34,7 @@ beforeEach(() => {
   mocks.membershipFindFirst.mockResolvedValue({ id: 'm' });
 });
 
-describe('addCardAssignee — plusieurs personnes par rôle', () => {
+describe('addCardAssignee : plusieurs personnes par rôle', () => {
   it.each(['responsible', 'approver'] as const)('accepte un 2e %s', async (raci) => {
     mocks.upsert.mockResolvedValue({});
     await expect(addCardAssignee({ cardId: CARD, userId: USER, raci })).resolves.toEqual({

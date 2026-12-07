@@ -185,7 +185,7 @@ describe('createAgentNotice', () => {
   it('does not strip or alter the message/discuss text (no PII scrubbing performed by the core)', async () => {
     const input = baseInput({
       message: 'Mail de Jean Dupont (Acme) non lu depuis plus de 4 h',
-      data: { ref: 'mail-42', discuss: 'Parlons du mail mail-42 — propose-moi une réponse' },
+      data: { ref: 'mail-42', discuss: 'Parlons du mail mail-42 : propose-moi une réponse' },
     });
     await createAgentNotice(input);
     const call = prismaMock.notification.create.mock.calls[0]![0] as {

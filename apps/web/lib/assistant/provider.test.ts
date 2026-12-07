@@ -138,7 +138,7 @@ describe('safeOnText', () => {
  * (le provider réel, lui, ne doit JAMAIS être invoqué réseau ici : on vérifie
  * seulement QUEL provider a été construit, pas son comportement réseau).
  */
-describe('createAnthropicProvider — sélection E2E', () => {
+describe('createAnthropicProvider : sélection E2E', () => {
   afterEach(() => {
     vi.doUnmock('@/lib/env');
     vi.doUnmock('./e2e-provider');

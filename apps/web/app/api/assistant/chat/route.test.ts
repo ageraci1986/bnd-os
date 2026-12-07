@@ -187,7 +187,7 @@ beforeEach(() => {
   mocks.loadMemories.mockResolvedValue([]);
 });
 
-describe('POST /api/assistant/chat — confirmer', () => {
+describe('POST /api/assistant/chat : confirmer', () => {
   it('happy path gated : confirm_request → confirm_resolved(true) → tool exécuté → done', async () => {
     mocks.streamTurn
       .mockResolvedValueOnce(toolUseRound('fake_gated_tool'))
@@ -305,7 +305,7 @@ describe('POST /api/assistant/chat — confirmer', () => {
   });
 });
 
-describe('POST /api/assistant/chat — budget temps du tour', () => {
+describe('POST /api/assistant/chat : budget temps du tour', () => {
   it('passe deadlineAt ≈ maintenant + TURN_TIME_BUDGET_MS (540s) à runTurn', async () => {
     mocks.streamTurn.mockResolvedValueOnce(endTurnRound());
 
@@ -324,7 +324,7 @@ describe('POST /api/assistant/chat — budget temps du tour', () => {
   });
 });
 
-describe('POST /api/assistant/chat — indisponibilité avant stream', () => {
+describe('POST /api/assistant/chat : indisponibilité avant stream', () => {
   it('loadMemories rejette → 500 JSON, aucun flux SSE ouvert', async () => {
     mocks.loadMemories.mockRejectedValue(new Error('connect ECONNREFUSED'));
 
@@ -340,7 +340,7 @@ describe('POST /api/assistant/chat — indisponibilité avant stream', () => {
   });
 });
 
-describe('POST /api/assistant/chat — tool_result (widgets)', () => {
+describe('POST /api/assistant/chat : tool_result (widgets)', () => {
   it('émis pour un tool whitelisté (search_mails) avec sortie JSON', async () => {
     const payload = { mails: [{ id: 'm1', subject: 'Bonjour' }] };
     mocks.streamTurn
@@ -393,7 +393,7 @@ describe('POST /api/assistant/chat — tool_result (widgets)', () => {
   });
 });
 
-describe('POST /api/assistant/chat — garde adminOnly (Plan 5b Task 5)', () => {
+describe('POST /api/assistant/chat : garde adminOnly (Plan 5b Task 5)', () => {
   it('rôle user + tool adminOnly appelé → refus dur du registry, sans confirm_request ni exécution', async () => {
     // ctx par défaut (beforeEach) a role: 'user' — pas besoin de le redéfinir.
     mocks.streamTurn

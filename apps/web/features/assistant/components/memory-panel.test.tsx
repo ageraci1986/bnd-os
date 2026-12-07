@@ -101,14 +101,14 @@ describe('<MemoryPanel />', () => {
   });
 
   it('shows the create error message when createMemoryAction reports a failure', async () => {
-    createSpy.mockResolvedValue({ status: 'error', message: 'Le fait est vide — rien à retenir.' });
+    createSpy.mockResolvedValue({ status: 'error', message: 'Le fait est vide : rien à retenir.' });
     const user = userEvent.setup();
     render(<MemoryPanel entries={[]} csrfToken="tok" />);
 
     await user.click(screen.getByRole('button', { name: 'Retenir' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      'Le fait est vide — rien à retenir.',
+      'Le fait est vide : rien à retenir.',
     );
   });
 

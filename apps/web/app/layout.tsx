@@ -18,7 +18,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: { default: 'BND OS', template: '%s · BND OS' },
-  description: 'Agency OS — Client › Project › Task',
+  description: 'Agency OS · Client › Project › Task',
   applicationName: 'BND OS',
   // SEO neutralisé : app privée
   robots: { index: false, follow: false },

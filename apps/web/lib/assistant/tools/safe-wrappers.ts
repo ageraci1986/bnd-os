@@ -47,13 +47,13 @@ export async function safeMutation(tool: string, work: () => Promise<string>): P
     return await work();
   } catch (error) {
     if (isNextRedirect(error)) {
-      return 'Échec : session expirée — reconnectez-vous.';
+      return 'Échec : session expirée : reconnectez-vous.';
     }
     if (isNotFound(error)) {
       return 'Échec : élément introuvable ou hors de votre périmètre.';
     }
     console.error('[assistant] tool mutation error', { tool });
-    return "Erreur interne pendant l'action — réessayez dans un instant.";
+    return "Erreur interne pendant l'action : réessayez dans un instant.";
   }
 }
 
@@ -68,9 +68,9 @@ export async function safeDb(tool: string, work: () => Promise<string>): Promise
     return await work();
   } catch (error) {
     if (isNextRedirect(error)) {
-      return 'Erreur : session expirée — reconnectez-vous.';
+      return 'Erreur : session expirée : reconnectez-vous.';
     }
     console.error('[assistant] tool db error', { tool });
-    return 'Erreur interne en consultant les données — réessayez dans un instant.';
+    return 'Erreur interne en consultant les données : réessayez dans un instant.';
   }
 }

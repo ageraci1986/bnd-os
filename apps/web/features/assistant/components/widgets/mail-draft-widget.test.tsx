@@ -165,7 +165,7 @@ describe('conversions texte ↔ HTML', () => {
 });
 
 describe('MailDraftWidget', () => {
-  describe('seed depuis loadDraft (revue C1 — le brouillon DB fait foi)', () => {
+  describe('seed depuis loadDraft (revue C1 : le brouillon DB fait foi)', () => {
     it('affiche les valeurs DB, pas celles du JSON du tool (destinataires, objet, corps converti)', async () => {
       await renderReady({ actions: actionsOf() });
       expect(loadDraftSpy).toHaveBeenCalledTimes(1);
@@ -182,14 +182,14 @@ describe('MailDraftWidget', () => {
       ['reply_all', 'Réponse à tous'],
       ['forward', 'Transfert'],
     ] as const)(
-      'kind DB %s → « ✏️ Brouillon — %s » (le kind DB prime sur le JSON du tool)',
+      'kind DB %s → « ✏️ Brouillon · %s » (le kind DB prime sur le JSON du tool)',
       async (kind, label) => {
         loadDraftSpy.mockResolvedValue({
           ok: true,
           draft: { ...DB_DRAFT, kind, replyToId: kind === 'new_mail' ? null : 'r1' },
         });
         await renderReady({ actions: actionsOf() });
-        expect(screen.getByText(`✏️ Brouillon — ${label}`)).toBeInTheDocument();
+        expect(screen.getByText(`✏️ Brouillon · ${label}`)).toBeInTheDocument();
       },
     );
 
@@ -219,7 +219,7 @@ describe('MailDraftWidget', () => {
       await waitFor(() =>
         expect(
           screen.getByText(
-            'Impossible de charger le brouillon — ouvrez Communications pour l’éditer.',
+            'Impossible de charger le brouillon : ouvrez Communications pour l’éditer.',
           ),
         ).toBeInTheDocument(),
       );
@@ -231,7 +231,7 @@ describe('MailDraftWidget', () => {
       loadDraftSpy.mockResolvedValue({ ok: true, draft: null });
       await renderReady({ actions: actionsOf() });
       expect(
-        screen.getByText('Aucun brouillon en base — il a peut-être déjà été envoyé ou supprimé.'),
+        screen.getByText('Aucun brouillon en base : il a peut-être déjà été envoyé ou supprimé.'),
       ).toBeInTheDocument();
       expect(subjectInput()).toBeDisabled();
       expect(screen.getByText('📤 Envoyer')).toBeDisabled();
@@ -345,7 +345,7 @@ describe('MailDraftWidget', () => {
       expect(screen.getByRole('status').textContent).toBe('échec de sauvegarde');
     });
 
-    it('saves SÉRIALISÉS (revue I4) : un save déclenché pendant qu’un autre est en vol attend sa résolution — ordre des upserts pinné', async () => {
+    it('saves SÉRIALISÉS (revue I4) : un save déclenché pendant qu’un autre est en vol attend sa résolution : ordre des upserts pinné', async () => {
       const first = deferred<{ ok: true; id: string }>();
       saveDraftSpy.mockImplementationOnce(() => first.promise);
       await renderReady({ actions: actionsOf() });
@@ -382,7 +382,7 @@ describe('MailDraftWidget', () => {
     beforeEach(() => vi.useFakeTimers());
     afterEach(() => vi.useRealTimers());
 
-    it('flush AVANT sendMessage (ordre) : saveDraft attendu puis sendMessage — jamais avant', async () => {
+    it('flush AVANT sendMessage (ordre) : saveDraft attendu puis sendMessage : jamais avant', async () => {
       const save = deferred<{ ok: true; id: string }>();
       saveDraftSpy.mockImplementation(() => save.promise);
       const sendMessage = vi.fn();
@@ -439,7 +439,7 @@ describe('MailDraftWidget', () => {
 
       expect(sendMessage).not.toHaveBeenCalled();
       expect(
-        screen.getByText('Envoi bloqué : la sauvegarde du brouillon a échoué — réessayez.'),
+        screen.getByText('Envoi bloqué : la sauvegarde du brouillon a échoué : réessayez.'),
       ).toBeInTheDocument();
     });
 
@@ -489,7 +489,7 @@ describe('MailDraftWidget', () => {
 
       expect(saveDraftSpy).toHaveBeenCalledTimes(1);
       expect(sendMessage).not.toHaveBeenCalled();
-      expect(screen.getByText('Sauvegardé — retrouvable dans Communications.')).toBeInTheDocument();
+      expect(screen.getByText('Sauvegardé : retrouvable dans Communications.')).toBeInTheDocument();
     });
 
     it('flush échoué (revue I1) → note d’échec, JAMAIS « Sauvegardé… »', async () => {
@@ -505,10 +505,10 @@ describe('MailDraftWidget', () => {
       });
 
       expect(
-        screen.getByText('Échec de sauvegarde — le brouillon n’a pas été mis à jour.'),
+        screen.getByText('Échec de sauvegarde : le brouillon n’a pas été mis à jour.'),
       ).toBeInTheDocument();
       expect(
-        screen.queryByText('Sauvegardé — retrouvable dans Communications.'),
+        screen.queryByText('Sauvegardé : retrouvable dans Communications.'),
       ).not.toBeInTheDocument();
     });
 
@@ -535,7 +535,7 @@ describe('MailDraftWidget', () => {
 
       expect(saveDraftSpy).toHaveBeenCalledTimes(2);
       expect(saveDraftSpy.mock.calls[1]?.[0]).toMatchObject({ subject: 'Nouvel objet' });
-      expect(screen.getByText('Sauvegardé — retrouvable dans Communications.')).toBeInTheDocument();
+      expect(screen.getByText('Sauvegardé : retrouvable dans Communications.')).toBeInTheDocument();
     });
 
     it('autosave échoué + retry qui échoue encore → note d’échec (jamais « Sauvegardé »), et « Envoyer » retente puis reste bloqué sans sendMessage', async () => {
@@ -557,10 +557,10 @@ describe('MailDraftWidget', () => {
       });
       expect(saveDraftSpy).toHaveBeenCalledTimes(2);
       expect(
-        screen.getByText('Échec de sauvegarde — le brouillon n’a pas été mis à jour.'),
+        screen.getByText('Échec de sauvegarde : le brouillon n’a pas été mis à jour.'),
       ).toBeInTheDocument();
       expect(
-        screen.queryByText('Sauvegardé — retrouvable dans Communications.'),
+        screen.queryByText('Sauvegardé : retrouvable dans Communications.'),
       ).not.toBeInTheDocument();
 
       // « Envoyer » sans réédition : retente encore, échoue → bloqué.
@@ -573,7 +573,7 @@ describe('MailDraftWidget', () => {
       expect(saveDraftSpy).toHaveBeenCalledTimes(3);
       expect(sendMessage).not.toHaveBeenCalled();
       expect(
-        screen.getByText('Envoi bloqué : la sauvegarde du brouillon a échoué — réessayez.'),
+        screen.getByText('Envoi bloqué : la sauvegarde du brouillon a échoué : réessayez.'),
       ).toBeInTheDocument();
     });
   });

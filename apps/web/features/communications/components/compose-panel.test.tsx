@@ -155,7 +155,7 @@ afterEach(() => {
   });
 });
 
-describe('<ComposePanel /> — attachments wiring (Task 19)', () => {
+describe('<ComposePanel /> : attachments wiring (Task 19)', () => {
   it('seeds the uploader from the loaded draft composeAttachments', async () => {
     loadDraftSpy.mockResolvedValueOnce({
       ok: true,
@@ -315,7 +315,7 @@ describe('<ComposePanel /> — attachments wiring (Task 19)', () => {
   });
 });
 
-describe('<ComposePanel /> — send failure codes (Task 19 §8)', () => {
+describe('<ComposePanel /> : send failure codes (Task 19 §8)', () => {
   async function setup() {
     useComposePanelStore.setState({
       isOpen: true,
@@ -391,7 +391,7 @@ describe('<ComposePanel /> — send failure codes (Task 19 §8)', () => {
       ok: false,
       code: 'SEND_FAILED_UNSUPPORTED',
       message:
-        'Les pièces jointes ne sont pas prises en charge en réponse/transfert via Exchange dans cette version — utilise le mode « Nouveau message ».',
+        'Les pièces jointes ne sont pas prises en charge en réponse/transfert via Exchange dans cette version : utilise le mode « Nouveau message ».',
     });
     const sendBtn = await setup();
     await act(async () => {

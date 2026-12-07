@@ -47,7 +47,7 @@ export const ReadOnlyAfterLoadFailure: Story = {
       to: ['julie.martin@client-acme.example'],
       cc: [],
       bcc: [],
-      subject: 'Point client — validation maquettes',
+      subject: 'Point client : validation maquettes',
       bodyText: 'Bonjour Julie,\n\nVoici les dernières maquettes pour validation.',
       replyToId: null,
       fromIntegrationId: 'integration-1',

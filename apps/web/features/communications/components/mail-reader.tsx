@@ -108,7 +108,7 @@ export function MailReader({ mail }: { readonly mail: MailDTO | null }) {
               dateStyle: 'long',
               timeStyle: 'short',
             })}
-            {mail.toRecipients.length > 0 ? ` — à ${mail.toRecipients.join(', ')}` : ''}
+            {mail.toRecipients.length > 0 ? ` · à ${mail.toRecipients.join(', ')}` : ''}
           </div>
         </div>
       </div>

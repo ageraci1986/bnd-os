@@ -157,7 +157,7 @@ function importantMailMessage(
 function importantMailDiscuss(mailId: string): string {
   // ID + verbes SEULEMENT (contrat anti-injection de `notice-core.ts` — voir
   // le commentaire équivalent dans `blocked-cards-scan.ts`).
-  return `Parlons du mail ${mailId} — propose-moi une réponse`;
+  return `Parlons du mail ${mailId} : propose-moi une réponse`;
 }
 
 /**

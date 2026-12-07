@@ -296,7 +296,7 @@ export async function duplicateKanbanTemplate(input: {
     return { ok: true, id: created.id };
   } catch (err) {
     if (prismaErrorCode(err) === 'P2002') {
-      return { ok: false, message: 'Conflit de nom — réessaie.' };
+      return { ok: false, message: 'Conflit de nom : réessaie.' };
     }
     throw err;
   }

@@ -217,7 +217,7 @@ export function buildTemplateTools(ctx: AuthContext): ToolSpec[] {
           // peuvent pas être supprimés. ») — même précédent que
           // delete_column sur la colonne système « Bloqué » / delete_client
           // avec projets actifs.
-          return `Le template « ${tpl.name} » est un template système — la suppression sera refusée.`;
+          return `Le template « ${tpl.name} » est un template système : la suppression sera refusée.`;
         }
 
         return `Supprimer le template « ${tpl.name} » ? Les projets existants ne seront pas affectés (colonnes copiées à leur création).`;

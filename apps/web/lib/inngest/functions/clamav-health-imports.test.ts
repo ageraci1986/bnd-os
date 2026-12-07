@@ -45,7 +45,7 @@ function assertNoForbiddenImports(filename: string) {
   expect(source).not.toMatch(/\brunTurn\b/);
 }
 
-describe('Inngest functions — no provider/registry import (pinned)', () => {
+describe('Inngest functions : no provider/registry import (pinned)', () => {
   it('clamav-health.ts imports neither @nexushub/agent, provider, nor registry', () => {
     assertNoForbiddenImports('clamav-health.ts');
   });

@@ -19,7 +19,7 @@ describe('<MetricCard />', () => {
     expect(screen.queryByText(/↑/)).not.toBeInTheDocument();
   });
 
-  it('applies the danger value tone (PRD §6 — Cartes bloquées)', () => {
+  it('applies the danger value tone (PRD §6 : Cartes bloquées)', () => {
     render(<MetricCard label="Cartes bloquées" value="03" valueTone="danger" />);
     const value = screen.getByText('03');
     expect(value.className).toMatch(/danger/);

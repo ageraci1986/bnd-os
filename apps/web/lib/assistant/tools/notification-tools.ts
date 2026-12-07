@@ -105,7 +105,7 @@ async function enrichWithCardContext(
       : card.project.deletedAt !== null
         ? ' (projet en corbeille)'
         : '';
-    const composedTitle = `${card.title} — ${card.project.name}${suffix}`.slice(0, TITLE_MAX_CHARS);
+    const composedTitle = `${card.title} · ${card.project.name}${suffix}`.slice(0, TITLE_MAX_CHARS);
     return { ...enriched, title: composedTitle };
   });
 }
@@ -177,7 +177,7 @@ export function buildNotificationTools(ctx: AuthContext): ToolSpec[] {
         safeDb('mark_notifications_read', async () => {
           const parsed = markSchema.safeParse(input);
           if (!parsed.success) {
-            return 'Erreur : entrée invalide pour mark_notifications_read — fournissez soit "ids" soit "all", exclusivement.';
+            return 'Erreur : entrée invalide pour mark_notifications_read : fournissez soit "ids" soit "all", exclusivement.';
           }
           const result = await prisma.notification.updateMany({
             where: {

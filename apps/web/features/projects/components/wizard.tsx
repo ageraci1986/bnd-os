@@ -247,7 +247,7 @@ function Step1({
             value={data.clientId}
             onChange={(e) => setData((d) => ({ ...d, clientId: e.target.value }))}
           >
-            <option value="">— Choisir un client —</option>
+            <option value="">Choisir un client</option>
             {clients.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}
@@ -383,7 +383,7 @@ function Step3({
                 <div className="pc-name">{t.name}</div>
                 <div className="pc-desc">
                   {t.columnNames.length === 0
-                    ? 'Aucune colonne — démarre vide'
+                    ? 'Aucune colonne : démarre vide'
                     : `${t.columnNames.length} colonnes`}
                   {t.hasStepChecklists ? ' · avec step-checklist' : ''}
                 </div>
@@ -426,19 +426,19 @@ function Step4({
       : null;
   const templateName = builtinTpl?.name ?? dbTpl?.name ?? null;
   const dateRange =
-    data.startDate || data.endDate ? `${data.startDate || '?'} → ${data.endDate || '?'}` : '—';
+    data.startDate || data.endDate ? `${data.startDate || '?'} → ${data.endDate || '?'}` : '·';
 
   return (
     <div className="recap-grid">
       <div className="recap-block">
-        <h4>— Récapitulatif</h4>
+        <h4>Récapitulatif</h4>
         <div className="recap-row">
           <span className="label">Nom</span>
-          <span className="value">{data.name || '—'}</span>
+          <span className="value">{data.name || '·'}</span>
         </div>
         <div className="recap-row">
           <span className="label">Client</span>
-          <span className="value">{client?.name ?? '—'}</span>
+          <span className="value">{client?.name ?? '·'}</span>
         </div>
         <div className="recap-row">
           <span className="label">Dates</span>
@@ -446,16 +446,16 @@ function Step4({
         </div>
         <div className="recap-row">
           <span className="label">Type</span>
-          <span className="value">{type ? `${type.icon} ${type.name}` : '—'}</span>
+          <span className="value">{type ? `${type.icon} ${type.name}` : '·'}</span>
         </div>
         <div className="recap-row">
           <span className="label">Template</span>
-          <span className="value">{templateName ?? '—'}</span>
+          <span className="value">{templateName ?? '·'}</span>
         </div>
         <div className="recap-row">
           <span className="label">Colonnes</span>
           <span className="value">
-            {templateColumnsCount !== null ? `${templateColumnsCount} + Bloqué` : '—'}
+            {templateColumnsCount !== null ? `${templateColumnsCount} + Bloqué` : '·'}
           </span>
         </div>
       </div>

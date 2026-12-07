@@ -556,7 +556,7 @@ export function buildKanbanTools(ctx: AuthContext): ToolSpec[] {
         });
         if (project === null) return 'Supprimer un projet introuvable dans ce workspace ?';
         const n = project._count.cards;
-        return `Supprimer le projet « ${project.name} » (${n} carte${n > 1 ? 's' : ''}) — restaurable 30 jours ?`;
+        return `Supprimer le projet « ${project.name} » (${n} carte${n > 1 ? 's' : ''}) : restaurable 30 jours ?`;
       },
       handler: async (input) =>
         safeMutation('delete_project', async () => {

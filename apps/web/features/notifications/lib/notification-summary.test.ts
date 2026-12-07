@@ -97,7 +97,7 @@ describe('extractCardId', () => {
   });
 });
 
-describe('toNotificationSummary — cardId', () => {
+describe('toNotificationSummary : cardId', () => {
   it('expose cardId quand data.cardId est un UUID valide (ex: card_commented)', () => {
     const out = toNotificationSummary({
       ...base,

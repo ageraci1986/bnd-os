@@ -3,7 +3,7 @@ import { prisma } from '@nexushub/db';
 import { requireUser } from '@/lib/auth';
 import { MailboxSignatureCard } from '@/features/integrations/components/mailbox-signature-card';
 
-export const metadata: Metadata = { title: 'Boîtes email — Settings' };
+export const metadata: Metadata = { title: 'Boîtes email · Settings' };
 
 export default async function SettingsMailboxesPage() {
   const ctx = await requireUser();

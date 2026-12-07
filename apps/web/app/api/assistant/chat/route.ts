@@ -51,7 +51,7 @@ export async function POST(req: Request): Promise<Response> {
   const limit = await getRateLimiter('assistant_chat').check(ctx.userId);
   if (!limit.success) {
     return Response.json(
-      { ok: false, message: 'Trop de messages — patientez un instant.' },
+      { ok: false, message: 'Trop de messages : patientez un instant.' },
       { status: 429 },
     );
   }
@@ -221,7 +221,7 @@ export async function POST(req: Request): Promise<Response> {
         send({ type: 'done', text: result.text });
       } catch (error) {
         const msg =
-          error instanceof ProviderError ? error.message : 'Une erreur est survenue — réessayez.';
+          error instanceof ProviderError ? error.message : 'Une erreur est survenue : réessayez.';
         send({ type: 'error', message: msg });
       } finally {
         req.signal.removeEventListener('abort', onAbort);

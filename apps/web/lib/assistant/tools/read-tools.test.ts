@@ -856,7 +856,7 @@ describe('buildReadTools', () => {
       Object.assign(new Error('redirect'), { digest: 'NEXT_REDIRECT;replace;/login;307;' }),
     );
     const out = await execute('list_projects', {});
-    expect(out).toBe('Erreur : session expirée — reconnectez-vous.');
+    expect(out).toBe('Erreur : session expirée : reconnectez-vous.');
   });
 
   it('erreur Prisma → message utilisateur, pas de fuite du message brut', async () => {

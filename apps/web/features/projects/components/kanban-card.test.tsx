@@ -30,7 +30,7 @@ const base: KanbanCardData = {
   categoryTag: null,
 };
 
-describe('<KanbanCard /> — assignees', () => {
+describe('<KanbanCard /> : assignees', () => {
   it('renders an avatar per assignee', () => {
     renderCard({
       ...base,
@@ -62,7 +62,7 @@ describe('<KanbanCard /> — assignees', () => {
   });
 });
 
-describe('<KanbanCard /> — attachments badge', () => {
+describe('<KanbanCard /> : attachments badge', () => {
   it('exposes the paperclip badge as a labelled image (role=img) with the count', () => {
     renderCard({ ...base, attachmentCount: 2 });
     const badge = screen.getByRole('img', { name: '2 pièces jointes' });
@@ -81,7 +81,7 @@ describe('<KanbanCard /> — attachments badge', () => {
   });
 });
 
-describe('<KanbanCard /> — comments badge', () => {
+describe('<KanbanCard /> : comments badge', () => {
   it('exposes the comment badge as a labelled image (role=img)', () => {
     renderCard({ ...base, commentCount: 3 });
     const badge = screen.getByRole('img', { name: '3 commentaires' });

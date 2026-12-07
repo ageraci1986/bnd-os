@@ -42,7 +42,7 @@ describe('markNotificationRead', () => {
     expect(result).toEqual({ ok: true, affected: 0 });
   });
 
-  it('is idempotent — calling twice on an already-read notification still succeeds', async () => {
+  it('is idempotent : calling twice on an already-read notification still succeeds', async () => {
     mocks.notificationUpdateMany.mockResolvedValue({ count: 1 });
     const first = await markNotificationRead({ notificationId: NOTIFICATION_ID });
     const second = await markNotificationRead({ notificationId: NOTIFICATION_ID });

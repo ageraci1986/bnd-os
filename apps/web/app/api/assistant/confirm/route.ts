@@ -27,7 +27,7 @@ export async function POST(req: Request): Promise<Response> {
   const limit = await getRateLimiter('assistant_confirm').check(ctx.userId);
   if (!limit.success) {
     return Response.json(
-      { ok: false, message: 'Trop de requêtes — patientez un instant.' },
+      { ok: false, message: 'Trop de requêtes : patientez un instant.' },
       { status: 429 },
     );
   }

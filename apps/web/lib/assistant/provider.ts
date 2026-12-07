@@ -67,10 +67,10 @@ export function toProviderError(error: unknown): ProviderError {
     );
   }
   if (error instanceof Anthropic.RateLimitError) {
-    return new ProviderError('Le modèle est très sollicité — réessayez dans un instant.');
+    return new ProviderError('Le modèle est très sollicité : réessayez dans un instant.');
   }
   if (error instanceof Anthropic.APIConnectionError) {
-    return new ProviderError('Impossible de joindre le modèle — vérifiez la connexion réseau.');
+    return new ProviderError('Impossible de joindre le modèle : vérifiez la connexion réseau.');
   }
   if (error instanceof Anthropic.APIError) {
     // Statut absent = erreur EN-BANDE du stream (le HTTP était 200, l'erreur
@@ -79,13 +79,13 @@ export function toProviderError(error: unknown): ProviderError {
     // limit, au lieu d'un « (undefined) » ni honnête ni actionnable
     // (constaté en prod le 2026-07-29).
     if (error.status === undefined) {
-      return new ProviderError('Le modèle est très sollicité — réessayez dans un instant.');
+      return new ProviderError('Le modèle est très sollicité : réessayez dans un instant.');
     }
     return new ProviderError(
       `Le service du modèle a renvoyé une erreur (${String(error.status)}). Réessayez sous peu.`,
     );
   }
-  return new ProviderError('Une erreur inattendue est survenue — veuillez réessayer.');
+  return new ProviderError('Une erreur inattendue est survenue : veuillez réessayer.');
 }
 
 /**

@@ -239,7 +239,7 @@ export function MailListWidget({ data, actions }: MailListWidgetProps) {
     <div className="w-full overflow-hidden rounded-2xl border border-[color:var(--color-border-light)] bg-[color:var(--color-bg-card)]">
       <div className="flex items-center gap-2 border-b border-[color:var(--color-border-soft)] px-3.5 py-2.5">
         <span className="text-[10px] font-extrabold uppercase tracking-[0.5px] text-[color:var(--color-text-ghost)]">
-          {`✉ ${mails.length} mails — ${unreadShownIds.length} non lus`}
+          {`✉ ${mails.length} mails · ${unreadShownIds.length} non lus`}
         </span>
         {showMarkAllRead && (
           <button
@@ -316,8 +316,7 @@ export function MailListWidget({ data, actions }: MailListWidgetProps) {
                   id={bodyId}
                   className="mx-2 mb-2 rounded-xl px-3.5 py-3"
                   style={{
-                    background:
-                      'linear-gradient(135deg, rgba(139,43,226,.025), rgba(255,42,109,.025))',
+                    background: 'rgba(26,75,255,.03)',
                   }}
                 >
                   <div className="flex items-center gap-2 pb-1">

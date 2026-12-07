@@ -42,7 +42,7 @@ function renderMonth(
   );
 }
 
-describe('<CalendarView /> — busy days', () => {
+describe('<CalendarView /> : busy days', () => {
   it('shows 3 cards and a collapsed "+N autres" toggle when a day has more', () => {
     renderMonth([1, 2, 3, 4, 5].map((i) => card(i)));
     const toggle = screen.getByRole('button', { name: '+2 autres' });
@@ -83,7 +83,7 @@ describe('<CalendarView /> — busy days', () => {
   });
 });
 
-describe('<CalendarView /> — done cards & params', () => {
+describe('<CalendarView /> : done cards & params', () => {
   it('strikes through a card that sits in the last column', () => {
     renderMonth([{ ...card(1), isDone: true }]);
     const link = screen.getByRole('link', { name: /Carte 1/ });

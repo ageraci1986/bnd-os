@@ -86,7 +86,7 @@ export function StepChecklistModal({
         <div className="grid gap-1.5">
           {draft.length === 0 ? (
             <p className="rounded-md border border-dashed border-[color:var(--color-border-light)] px-3 py-3 text-center text-xs text-[color:var(--color-text-muted)]">
-              Aucun item — la step-checklist n&apos;apparaîtra pas sur les cartes de cette colonne.
+              Aucun item : la step-checklist n&apos;apparaîtra pas sur les cartes de cette colonne.
             </p>
           ) : null}
           {draft.map((value, idx) => (

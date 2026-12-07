@@ -170,7 +170,7 @@ describe('buildClientTools', () => {
     expect(clientCoreMocks.createClientCore).not.toHaveBeenCalled();
   });
 
-  it('create_client : cap 30 domaines appliqué APRÈS normalisation — 1 item contenant 31 domaines séparés par virgules → refus sans appeler le core', async () => {
+  it('create_client : cap 30 domaines appliqué APRÈS normalisation : 1 item contenant 31 domaines séparés par virgules → refus sans appeler le core', async () => {
     // parseDomainList splitte sur virgules/espaces : le cap Zod sur le nombre
     // d'items du tableau ne suffit pas, un seul item bourré de virgules
     // pourrait produire 1000+ domaines.
@@ -201,7 +201,7 @@ describe('buildClientTools', () => {
 
   // ---------- update_client --------------------------------------------------
 
-  it('update_client : conditional-spread — seuls les champs fournis sont transmis, post-état RELU du core renvoyé', async () => {
+  it('update_client : conditional-spread : seuls les champs fournis sont transmis, post-état RELU du core renvoyé', async () => {
     clientCoreMocks.updateClientCore.mockResolvedValue({
       ok: true,
       name: 'Nouveau nom',
@@ -289,7 +289,7 @@ describe('buildClientTools', () => {
     );
   });
 
-  it('delete_client : describeForConfirm re-valide l’input BRUT — {} ou id structuré → libellé prudent SANS aucun appel DB', async () => {
+  it('delete_client : describeForConfirm re-valide l’input BRUT : {} ou id structuré → libellé prudent SANS aucun appel DB', async () => {
     const describe = getTool('delete_client').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;
@@ -304,7 +304,7 @@ describe('buildClientTools', () => {
     expect(prismaMocks.client.findFirst).not.toHaveBeenCalled();
   });
 
-  it('delete_client : describeForConfirm applique le scope restricted (AND scopedClientWhere) — hors scope → « introuvable », nom réel jamais présent', async () => {
+  it('delete_client : describeForConfirm applique le scope restricted (AND scopedClientWhere) : hors scope → « introuvable », nom réel jamais présent', async () => {
     const describe = getTool('delete_client').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;
@@ -346,7 +346,7 @@ describe('buildClientTools', () => {
     });
     const out = await describe({ clientId: CLIENT_ID });
     expect(out).toBe(
-      "Le client « Acme » a 2 projets actifs attachés — la suppression sera refusée tant qu'ils sont actifs.",
+      "Le client « Acme » a 2 projets actifs attachés : la suppression sera refusée tant qu'ils sont actifs.",
     );
     expect(out).not.toContain('?');
   });
@@ -361,7 +361,7 @@ describe('buildClientTools', () => {
     });
     const out = await describe({ clientId: CLIENT_ID });
     expect(out).toBe(
-      "Le client « Acme » a 1 projet actif attaché — la suppression sera refusée tant qu'il est actif.",
+      "Le client « Acme » a 1 projet actif attaché : la suppression sera refusée tant qu'il est actif.",
     );
   });
 
@@ -457,7 +457,7 @@ describe('buildClientTools', () => {
 
   // ---------- update_contact ---------------------------------------------------
 
-  it('update_contact : conditional-spread — seuls les champs fournis sont transmis, post-état RELU du core renvoyé', async () => {
+  it('update_contact : conditional-spread : seuls les champs fournis sont transmis, post-état RELU du core renvoyé', async () => {
     clientCoreMocks.updateContactCore.mockResolvedValue({
       ok: true,
       firstName: 'Jane',
@@ -551,7 +551,7 @@ describe('buildClientTools', () => {
     expect(fail).toBe('Échec : Contact introuvable.');
   });
 
-  it('delete_contact : describeForConfirm re-valide l’input BRUT — {} ou id structuré → libellé prudent SANS aucun appel DB', async () => {
+  it('delete_contact : describeForConfirm re-valide l’input BRUT : {} ou id structuré → libellé prudent SANS aucun appel DB', async () => {
     const describe = getTool('delete_contact').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;
@@ -566,7 +566,7 @@ describe('buildClientTools', () => {
     expect(prismaMocks.contact.findFirst).not.toHaveBeenCalled();
   });
 
-  it('delete_contact : describeForConfirm applique le scope restricted (join client) — hors scope → « introuvable », nom réel jamais présent', async () => {
+  it('delete_contact : describeForConfirm applique le scope restricted (join client) : hors scope → « introuvable », nom réel jamais présent', async () => {
     const describe = getTool('delete_contact').describeForConfirm as (
       input: unknown,
     ) => Promise<string>;

@@ -115,7 +115,7 @@ export function ColumnTile({
         <button
           type="button"
           onClick={onEditStepChecklist}
-          className="mb-2 rounded-md border border-dashed border-[color:var(--color-accent-primary)] bg-[rgba(139,43,226,0.06)] px-2.5 py-1.5 text-left text-[11px] text-[color:var(--color-accent-text)] hover:bg-[rgba(139,43,226,0.1)]"
+          className="mb-2 rounded-md border border-dashed border-[color:var(--color-accent-primary)] bg-[rgba(26,75,255,0.06)] px-2.5 py-1.5 text-left text-[11px] text-[color:var(--color-accent-text)] hover:bg-[rgba(26,75,255,0.1)]"
         >
           ☑ Step-checklist · {stepCount} {stepCount === 1 ? 'item' : 'items'}
         </button>

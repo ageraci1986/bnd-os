@@ -43,7 +43,7 @@ export function TemplatesList({
       <ul className="flex flex-col gap-1">
         {templates.length === 0 ? (
           <li className="px-2 py-3 text-xs text-[color:var(--color-text-muted)]">
-            Aucun template — crée le premier ↑
+            Aucun template : crée le premier ↑
           </li>
         ) : (
           templates.map((t) => (
@@ -61,7 +61,7 @@ export function TemplatesList({
                 }}
                 className={`flex flex-1 items-center gap-2 truncate rounded-md px-2 py-1.5 text-left text-sm ${
                   selectedId === t.id
-                    ? 'bg-[rgba(139,43,226,0.12)] font-medium text-[color:var(--color-text-main)]'
+                    ? 'bg-[color:var(--color-bg-muted)] font-bold text-[color:var(--color-text-main)]'
                     : 'text-[color:var(--color-text-soft)] hover:bg-[color:var(--color-bg-muted)]'
                 }`}
               >

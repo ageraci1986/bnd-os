@@ -61,7 +61,7 @@ export function VoiceCapsule({
           )}
           {mode === 'denied' && (
             <span>
-              Le micro est bloqué — autorise-le dans les réglages du navigateur (icône 🔒 dans la
+              Le micro est bloqué : autorise-le dans les réglages du navigateur (icône 🔒 dans la
               barre d&apos;adresse), puis recharge la page.
             </span>
           )}

@@ -24,7 +24,7 @@ export async function POST(req: Request): Promise<Response> {
   const limit = await getRateLimiter('assistant_voice_stt').check(ctx.userId);
   if (!limit.success) {
     return Response.json(
-      { ok: false, message: 'Trop de requêtes vocales — patientez un instant.' },
+      { ok: false, message: 'Trop de requêtes vocales : patientez un instant.' },
       { status: 429 },
     );
   }
@@ -62,7 +62,7 @@ export async function POST(req: Request): Promise<Response> {
     }
     // Générique : jamais le détail provider (peut évoquer clé/compte).
     return Response.json(
-      { ok: false, message: 'Transcription indisponible — réessayez.' },
+      { ok: false, message: 'Transcription indisponible : réessayez.' },
       { status: 502 },
     );
   }

@@ -170,7 +170,7 @@ export function KanbanCard({
         className="kcard-ref"
         style={csrfToken && !categoryLabel ? { paddingLeft: 26 } : undefined}
       >
-        #{position ?? '—'}
+        #{position ?? '·'}
       </div>
       <div
         className={['kcard-title', isLastUserColumn && 'kcard-title--done']

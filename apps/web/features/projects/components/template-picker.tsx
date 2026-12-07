@@ -49,7 +49,7 @@ export function TemplatePicker({ cardId, currentTemplateId, templates }: Templat
       disabled={pending}
       className="field-select"
     >
-      <option value="">— Sans template —</option>
+      <option value="">Sans template</option>
       {templates.map((t) => (
         <option key={t.id} value={t.id}>
           {t.name}

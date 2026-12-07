@@ -94,11 +94,11 @@ describe('buildMemoryTools', () => {
     it('échec du core → message montrable préfixé "Échec :"', async () => {
       memoryMocks.rememberFact.mockResolvedValue({
         ok: false,
-        message: 'Mémoire pleine — consolidez ou supprimez des faits avant d’en ajouter.',
+        message: 'Mémoire pleine : consolidez ou supprimez des faits avant d’en ajouter.',
       });
       const out = await run('remember_fact', { fact: 'Un fait de trop' });
       expect(out).toBe(
-        'Échec : Mémoire pleine — consolidez ou supprimez des faits avant d’en ajouter.',
+        'Échec : Mémoire pleine : consolidez ou supprimez des faits avant d’en ajouter.',
       );
     });
 

@@ -161,7 +161,7 @@ describe('sendMail failure path', () => {
     expect(r.ok).toBe(false);
     if (!r.ok) {
       expect(r.code).toBe('SEND_FAILED');
-      expect(r.message).toBe("L'envoi a échoué — vérifiez la connexion de la boîte et réessayez.");
+      expect(r.message).toBe("L'envoi a échoué : vérifiez la connexion de la boîte et réessayez.");
       expect(r.message).not.toContain('internal-host');
     }
     const failUpdate = emailUpdate.mock.calls.find(
@@ -173,7 +173,7 @@ describe('sendMail failure path', () => {
   });
 });
 
-describe('sendMail with attachments — Graph', () => {
+describe('sendMail with attachments : Graph', () => {
   it('happy path: downloads binary, sends with attachments, creates EmailAttachment row, flips hasAttachments', async () => {
     rate.mockResolvedValueOnce({ success: true });
     integrationFindFirst.mockResolvedValueOnce({
@@ -276,7 +276,7 @@ describe('sendMail with attachments — Graph', () => {
   });
 });
 
-describe('sendMail with attachments — readiness check', () => {
+describe('sendMail with attachments : readiness check', () => {
   it('refuses a reprised attachment whose source is not clean → ATTACHMENTS_NOT_READY', async () => {
     rate.mockResolvedValueOnce({ success: true });
     integrationFindFirst.mockResolvedValueOnce({
@@ -319,7 +319,7 @@ describe('sendMail with attachments — readiness check', () => {
     expect(emailCreate).not.toHaveBeenCalled();
   });
 
-  it("refuses a reprise of another member's attachment — lookup is owner-scoped + storagePath-bound", async () => {
+  it("refuses a reprise of another member's attachment : lookup is owner-scoped + storagePath-bound", async () => {
     // Régression 2026-11-10 : la reprise n'était vérifiée que par workspace +
     // clean ; un membre pouvait réexpédier la PJ de la boîte d'un collègue.
     rate.mockResolvedValueOnce({ success: true });
@@ -420,7 +420,7 @@ describe('sendMail with attachments — readiness check', () => {
   });
 });
 
-describe('sendMail with attachments — SMTP', () => {
+describe('sendMail with attachments : SMTP', () => {
   it('happy path with 2 attachments via SMTP', async () => {
     rate.mockResolvedValueOnce({ success: true });
     integrationFindFirst.mockResolvedValueOnce({

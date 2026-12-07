@@ -48,7 +48,7 @@ beforeEach(() => {
   contactFindMany.mockReset();
 });
 
-describe('listCandidateMails (Prisma leaf — where/orderBy/take/select pinned)', () => {
+describe('listCandidateMails (Prisma leaf : where/orderBy/take/select pinned)', () => {
   it('queries unread inbox mails older than the given cutoff, newest first, bounded to 500', async () => {
     emailMessageFindMany.mockResolvedValueOnce([]);
     const before = new Date('2026-07-28T06:00:00Z');
@@ -105,7 +105,7 @@ describe('listCandidateMails (Prisma leaf — where/orderBy/take/select pinned)'
   });
 });
 
-describe('listWorkspaceContacts (Prisma leaf — where/select pinned)', () => {
+describe('listWorkspaceContacts (Prisma leaf : where/select pinned)', () => {
   it('queries non-deleted contacts with a known email, selecting email + client name', async () => {
     contactFindMany.mockResolvedValueOnce([]);
 
@@ -149,7 +149,7 @@ describe('runImportantMailsScan', () => {
       userId: 'u1',
       kind: 'agent_mail_important',
       message: 'Mail de Jane Doe (Acme) non lu depuis plus de 4 h.',
-      data: { ref: 'mail-1', discuss: 'Parlons du mail mail-1 — propose-moi une réponse' },
+      data: { ref: 'mail-1', discuss: 'Parlons du mail mail-1 : propose-moi une réponse' },
     } satisfies AgentNoticeInput);
     expect(result.notices).toBe(1);
   });
@@ -353,7 +353,7 @@ describe('runImportantMailsScan', () => {
   });
 });
 
-describe('importantMails (Inngest wiring — id/cron pinned)', () => {
+describe('importantMails (Inngest wiring : id/cron pinned)', () => {
   // Same rationale as morning-briefing.ts/blocked-cards-scan.ts: no
   // @inngest/test harness in the repo, so `runImportantMailsScan` above
   // carries the real behavior coverage. This only pins the cron wiring.
