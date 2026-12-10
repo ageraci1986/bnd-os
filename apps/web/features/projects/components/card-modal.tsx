@@ -411,7 +411,7 @@ export function CardModal({
               {isLoading ? <ModalSideSkeleton /> : null}
               <div className="side-row" hidden={isLoading}>
                 <div className="side-label">Colonne actuelle</div>
-                <div className="col-current">
+                <div className={card.columnIsBlocked ? 'col-current blocked' : 'col-current'}>
                   <span className="dot" /> {card.columnName}
                 </div>
                 {card.nextColumnName ? (

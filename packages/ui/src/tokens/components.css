@@ -1429,6 +1429,12 @@
   border-radius: 0;
   background: var(--color-accent-primary);
 }
+.col-current.blocked {
+  border-color: var(--color-danger);
+}
+.col-current.blocked .dot {
+  background: var(--color-danger);
+}
 .next-col {
   font-size: 10px;
   color: var(--text-muted);
