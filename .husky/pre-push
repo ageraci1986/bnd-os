@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
-# Phase 1.4 — pre-push gates
-# Run typecheck + tests before pushing. Slower but catches more.
-pnpm typecheck && pnpm test || {
-  echo "❌ pre-push: typecheck or tests failed. Push aborted."
+# pre-push — la CI tourne ici, plus sur GitHub Actions (ci.yml = manuel).
+# Pipeline complet : install, sécurité, lint, typecheck, tests, build, E2E smoke.
+pnpm ci:local || {
+  echo "❌ pre-push: CI locale en échec. Push annulé."
   exit 1
 }

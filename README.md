@@ -57,6 +57,7 @@ pnpm dev
 | `pnpm test`         | Tests Vitest (unit + integration)              |
 | `pnpm e2e`          | Tests Playwright (E2E)                         |
 | `pnpm format`       | Formattage Prettier                            |
+| `pnpm ci:local`     | CI complète en local (lancée au pre-push)      |
 | `pnpm secrets:scan` | Scan gitleaks local                            |
 | `pnpm db:studio`    | Prisma Studio                                  |
 

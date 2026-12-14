@@ -1,10 +1,13 @@
 name: CI
 
+# La CI tourne EN LOCAL, plus sur GitHub Actions : `pnpm ci:local`
+# (scripts/ci-local.sh), lancée automatiquement par le hook pre-push.
+# Ce workflow ne se déclenche plus sur push / pull_request ; il reste
+# disponible à la main (`gh workflow run CI`) pour une vérification sur
+# runner propre. Garder ses étapes alignées avec scripts/ci-local.sh.
+
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -100,7 +103,9 @@ jobs:
   e2e:
     name: E2E (smoke)
     needs: build
-    runs-on: ubuntu-latest
+    # La version de Playwright du projet ne sait pas installer Chromium sur
+    # ubuntu 26.04 (image actuelle de ubuntu-latest) : job figé sur 24.04.
+    runs-on: ubuntu-24.04
     # Le serveur Next exige les 3 clés publiques au démarrage (lib/env.ts,
     # PublicEnvSchema) — sans elles, chaque page rend une erreur et le job
     # échouait systématiquement. Valeurs PUBLIQUES du staging (l'anon key est

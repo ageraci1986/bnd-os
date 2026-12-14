@@ -39,12 +39,12 @@ Threat model détaillé à finaliser en Phase 12 (audit).
 
 ### Sources autorisées
 
-| Environnement | Backend secret                                   | Frontend public |
-| ------------- | ------------------------------------------------ | --------------- |
-| Local dev     | `.env.local` (gitignored)                        | idem            |
-| CI (build)    | GitHub Actions secrets (placeholders pour build) | idem            |
-| Staging       | Vercel Encrypted Env (env Preview)               | idem            |
-| Production    | Vercel Encrypted Env (env Production)            | idem            |
+| Environnement | Backend secret                                 | Frontend public |
+| ------------- | ---------------------------------------------- | --------------- |
+| Local dev     | `.env.local` (gitignored)                      | idem            |
+| CI (build)    | Placeholders en dur dans `scripts/ci-local.sh` | idem            |
+| Staging       | Vercel Encrypted Env (env Preview)             | idem            |
+| Production    | Vercel Encrypted Env (env Production)          | idem            |
 
 **Aucune autre source autorisée.** Pas de `.env` commité, pas de Notion/Drive, pas de DM Slack.
 
@@ -70,7 +70,7 @@ Threat model détaillé à finaliser en Phase 12 (audit).
 ### Détection automatique
 
 - **Pre-commit** : `gitleaks` avec rules custom pour `xox[abprs]-`, `re_`, `eyJ...service_role`, etc.
-- **CI** : `gitleaks-action` (PR + push)
+- **CI locale** (`pnpm ci:local`, hook pre-push) : `gitleaks git` sur tout l'historique
 - **CodeQL** : analyse statique JS/TS
 - **Semgrep** : `p/owasp-top-ten` + `p/secrets`
 - **Sentry `beforeSend`** : filtre les clés `password|token|key|secret|authorization` avant envoi

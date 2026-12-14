@@ -46,6 +46,9 @@ paths = [
 ]
 # Valeurs factices des tests voix (stt.test.ts / tts.test.ts) — motif exact,
 # volontairement étroit : on n'allowliste PAS les fichiers de test eux-mêmes.
+# Idem pour le secret HS256 factice de verify-jwt.test.ts, remonté par le scan
+# d'historique complet de la CI locale (`gitleaks git`).
 regexes = [
   '''(dg|el)-test-key-0123456789''',
+  '''test-secret-at-least-32-bytes-long-xxxxx''',
 ]
