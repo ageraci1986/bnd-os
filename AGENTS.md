@@ -148,7 +148,7 @@ nexushub/
 2. Toutes les valeurs sensibles passent par `process.env.X` côté serveur **uniquement**. **Jamais** de `NEXT_PUBLIC_*` pour un secret.
 3. Le fichier `.env.example` liste **les clés** (sans valeurs) avec un commentaire explicatif. `.env.local`, `.env.production` sont dans `.gitignore`.
 4. Secrets de production : **Vercel Encrypted Env** (ou Doppler / Infisical). Rotation **trimestrielle** documentée dans `docs/runbooks/secret-rotation.md`.
-5. Pre-commit hook **gitleaks** obligatoire. CI bloque tout commit contenant un pattern de secret.
+5. Pre-commit hook **gitleaks** obligatoire (bloquant si gitleaks n'est pas installé). La CI locale (`pnpm ci:local`, hook pre-push) rescanne tout l'historique et bloque le push contenant un pattern de secret.
 6. Chaque secret a un **owner** (humain) et une **date d'expiration** documentés.
 
 ### 4.2 Tokens OAuth (Slack, Microsoft Graph)
@@ -207,7 +207,8 @@ nexushub/
 
 ### 4.8 Pipeline & dépendances
 
-- `npm audit --audit-level=high` bloquant en CI
+- **CI locale** : `pnpm ci:local` (`scripts/ci-local.sh`) exécute install, sécurité, lint + format, typecheck, tests, build et E2E smoke ; lancée par le hook **pre-push**. Le workflow GitHub Actions `ci.yml` est en déclenchement manuel uniquement (`workflow_dispatch`) — garder les deux alignés.
+- `pnpm audit --audit-level=high` en CI locale (non bloquant pour l'instant, durcissement Phase 12)
 - **Snyk** ou **Socket** scan SCA hebdo
 - **Semgrep** rules custom (interdit `eval`, `exec`, `Function()`, `child_process` sans whitelist)
 - Renovate auto-merge sur patch, review humaine sur minor/major

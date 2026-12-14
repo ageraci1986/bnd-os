@@ -12,7 +12,7 @@
    - `.env.local` (dev local de chaque dev)
    - Vercel `Production` env
    - Vercel `Preview` env (placeholder ou valeur staging)
-   - GitHub Actions secrets (placeholder pour build CI uniquement, jamais réel)
+   - `scripts/ci-local.sh`, étape build (placeholder uniquement, jamais réel — et `ci.yml` pour le run manuel)
 5. Si secret de production → entrée dans [`docs/security.md §3`](../security.md) (table inventaire) avec rotation.
 
 ## Règles dures
@@ -26,7 +26,7 @@
 
 | Outil                                  | Rôle                                       |
 | -------------------------------------- | ------------------------------------------ |
-| `gitleaks`                             | Scan pre-commit + CI                       |
+| `gitleaks`                             | Scan pre-commit + CI locale (pre-push)     |
 | `eslint` (rule custom)                 | Détecte `process.env.X` direct côté client |
 | `next/env` validation via `lib/env.ts` | Échec build si manquant                    |
 | Vercel Encrypted Env                   | Stockage runtime + chiffrement au repos    |

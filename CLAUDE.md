@@ -64,6 +64,7 @@ NexusHub est une **agency OS** (gestion de projet + communications + connaissanc
 - **Vitest** (unit + integration) — **Playwright** (E2E)
 - **Storybook** 10 (`apps/web/.storybook`, framework nextjs-vite — composants UI isolés ; Chromatic à câbler)
 - **gitleaks** pre-commit (scan secrets)
+- **CI locale** (`pnpm ci:local`, hook pre-push) — remplace GitHub Actions, cf. §4.8
 - **Renovate** ou **Dependabot** (mises à jour automatisées + audit)
 
 ### Hébergement
@@ -149,7 +150,7 @@ nexushub/
 2. Toutes les valeurs sensibles passent par `process.env.X` côté serveur **uniquement**. **Jamais** de `NEXT_PUBLIC_*` pour un secret.
 3. Le fichier `.env.example` liste **les clés** (sans valeurs) avec un commentaire explicatif. `.env.local`, `.env.production` sont dans `.gitignore`.
 4. Secrets de production : **Vercel Encrypted Env** (ou Doppler / Infisical). Rotation **trimestrielle** documentée dans `docs/runbooks/secret-rotation.md`.
-5. Pre-commit hook **gitleaks** obligatoire. CI bloque tout commit contenant un pattern de secret.
+5. Pre-commit hook **gitleaks** obligatoire (bloquant si gitleaks n'est pas installé). La CI locale (`pnpm ci:local`, hook pre-push) rescanne tout l'historique et bloque le push contenant un pattern de secret.
 6. Chaque secret a un **owner** (humain) et une **date d'expiration** documentés.
 
 ### 4.2 Tokens OAuth (Slack, Microsoft Graph)
@@ -211,7 +212,8 @@ nexushub/
 
 ### 4.8 Pipeline & dépendances
 
-- `npm audit --audit-level=high` bloquant en CI
+- **CI locale** : `pnpm ci:local` (`scripts/ci-local.sh`) exécute install, sécurité, lint + format, typecheck, tests, build et E2E smoke ; lancée par le hook **pre-push**. Le workflow GitHub Actions `ci.yml` est en déclenchement manuel uniquement (`workflow_dispatch`) — garder les deux alignés.
+- `pnpm audit --audit-level=high` en CI locale (non bloquant pour l'instant, durcissement Phase 12)
 - **Snyk** ou **Socket** scan SCA hebdo
 - **Semgrep** rules custom (interdit `eval`, `exec`, `Function()`, `child_process` sans whitelist)
 - Renovate auto-merge sur patch, review humaine sur minor/major
@@ -436,6 +438,7 @@ Avant chaque action :
 | 2026-10-02 | Lot A quick wins — renommage projet inline, widget + filtre « Mes cartes » (`mine`, userId de session), palette clients 12 tokens + couleur libre hex (contraste WCAG, sanitisation `clientColorCss` domain + ui), cartes terminées barrées au calendrier                                                                                                       | Angelo L. + Claude |
 | 2026-10-03 | Lot B dark mode — User.theme + cookie nx-theme (SSR sans flash, CSP OK), tokens light-dark() pilotés par color-scheme, `@custom-variant dark` sur data-theme (préférer les tokens), toggle topbar + Paramètres › Apparence, garde-fou couleurs en dur, mails sur surface claire                                                                                 | Angelo L. + Claude |
 | 2026-10-03 | Lot C pièces jointes de cartes — upload direct Storage + scan asynchrone Inngest/ClamAV (jamais servi avant `clean`), §4.5.4 complété, rate limits `card_attachment_*`, CSP `media-src`/`frame-src` (`buildCsp` testé), runbook `card-attachments.md`                                                                                                           | Angelo L. + Claude |
+| 2026-10-05 | CI déplacée en local — `pnpm ci:local` (`scripts/ci-local.sh`) au hook pre-push, `ci.yml` en `workflow_dispatch` manuel, gitleaks obligatoire en pre-commit (§4.1, §4.8)                                                                                                                                                                                        | Angelo L. + Claude |
 | 2026-11-10 | Correctif sécurité mails — §4.4.6 : mails owner-only (`ownedMailWhere`), liste Communications / `search_mails` / KPI non lus / `markEmailRead` / reprise PJ re-scopés, RLS `em_owner_all` (migration `20261110120000_email_messages_owner_rls`)                                                                                                                 | Angelo L. + Claude |
 | 2026-11-12 | §4.2.7 — table `integrations` fermée à l'API (REVOKE ALL anon/authenticated + policies supprimées) : le REVOKE de colonne `encrypted_tokens` était inopérant ; correctif calendrier `.cal-grid` `minmax(0, 1fr)`                                                                                                                                                | Angelo L. + Claude |
 | 2026-11-13 | §6.6 — RACI des cartes multi-personnes : plusieurs R/A par carte (index uniques partiels supprimés), message d'unicité retiré, description du tool `add_card_assignee` alignée                                                                                                                                                                                  | Angelo L. + Claude |

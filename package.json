@@ -24,6 +24,7 @@
     "clean": "turbo run clean && rm -rf node_modules .turbo",
     "db:generate": "turbo run db:generate",
     "db:migrate": "turbo run db:migrate",
+    "ci:local": "bash scripts/ci-local.sh",
     "secrets:scan": "gitleaks detect --source . --config .gitleaks.toml --no-git --redact",
     "prepare": "husky"
   },

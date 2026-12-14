@@ -11,3 +11,8 @@ storybook-static
 pnpm-lock.yaml
 *.generated.*
 mockups/
+# Artefacts locaux (git-ignorés) — absents des runners, présents en CI locale
+.claude
+.worktrees
+.impeccable
+.vercel

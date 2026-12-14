@@ -9,7 +9,9 @@ if command -v gitleaks >/dev/null 2>&1; then
     exit 1
   }
 else
-  echo "⚠ gitleaks not installed locally. Install via 'brew install gitleaks'. CI will block on push."
+  # No GitHub-side scan anymore (CI runs locally): a missing gitleaks blocks.
+  echo "❌ gitleaks not installed locally. Install via 'brew install gitleaks'. Aborting commit."
+  exit 1
 fi
 
 pnpm exec lint-staged
